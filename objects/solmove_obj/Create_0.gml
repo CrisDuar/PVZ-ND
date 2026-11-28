@@ -1,5 +1,5 @@
 image_speed=0.32
-depth = -999;
+depth = -9999;
 num=0
 obj=menusol_obj
 

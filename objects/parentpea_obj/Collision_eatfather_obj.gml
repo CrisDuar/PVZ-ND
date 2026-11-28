@@ -1,3 +1,5 @@
+if (other.hipno) exit;
+
 var _check = (hit_zom != -1);
 var _ev = -1;
 var _num_z = 0;
@@ -73,6 +75,10 @@ if (_ev == -1){
 		if broke != -1{
 		    with(instance_create(x,y+yy,globalbroke_obj)){sprite_index=other.broke}
 		}
+        
+        if (drop_on_collision){
+            drop(x,y,sprite_index,image_index,false,color,y+60,depth)
+        }
 		
 		instance_destroy();
 	}

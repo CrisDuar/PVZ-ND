@@ -1,4 +1,4 @@
-if sprite_index==icelettuce4_spr{
+ if sprite_index==icelettuce4_spr{
     vida=maxhp
 
     if image_index>=7 and snd=false{
@@ -9,17 +9,24 @@ if sprite_index==icelettuce4_spr{
     if image_index>image_number-1{
         //instance_create(x,y,freezesmall_obj)
         
-        with(eatfather_obj){
-            if collision_rectangle(other.x-60, other.y, other.x+60, other.y+27, self, true, false){
-                event_perform(ev_collision,freezesmall_obj)
+        var _zombies = ds_list_create()
+        collision_rectangle_list(other.x-60, other.y, other.x+60, other.y+27, self, true, false, _zombies, false)
+        
+        for(var i = 0; i < ds_list_size(_zombies); i++){
+            
+            with(_zombies[| i]){
+                
+                if (!hipno) zombie_freeze();
             }
         }
+        
+        ds_list_destroy(_zombies)
+        
         
         instance_create(x,y-30,destroygrave_obj)
         with(instance_create(x,y,luzcafe_obj)){sprite_index=luzicelettuce_spr}
         
         part_particles_create(control_obj.part, x, y-40, control_obj.p20, 10);
-        //ghost_obj
         vida = 0;
     }
 }else{

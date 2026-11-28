@@ -1,12 +1,6 @@
 if vida <= 0 or global.nivelterminado=true{
-    with(instance_create(x-62,y-67+30*water,popdrop_obj)){
-        audio_play_sound(pophead_snd,1,false);
-        w=other.water
-        image_blend=other.image_blend
-        sprite_index=bandera_spr
-        point=other.y
-        depth=other.depth-10
-    }
+    
+    drop(x-62*image_xscale,y-67+30*water, bandera_spr, 0, pophead_snd, image_blend, y, depth - 10, image_xscale)
 }
 
 event_inherited();

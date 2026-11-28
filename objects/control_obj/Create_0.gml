@@ -74,9 +74,10 @@ gravesTypes = [
  * Big Trouble
  * Explosive
  * Express delivery
+ * Invisighoul
 */
 
-gameplay_modifier = array_create(13, 0);
+gameplay_modifier = array_create(15, 0);
 
 gm_indecisive_timer = 0;
 gm_indecisive_timer_max = 15 * 60;

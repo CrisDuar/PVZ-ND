@@ -29,47 +29,102 @@ if vida>115{
 if (vida<=100 or global.nivelterminado=true) and soltarproteccion=false{
     maxhp = 100
     soltarproteccion=true
-    drop(x-17, y-118+30*water, paperboat_spr, 0, true, image_blend, y, depth-10)
+    drop(x-17*image_xscale, y-118+30*water, paperboat_spr, 0, true, image_blend, y, depth-10)
 }
 
 if x<distancia and comiendo=false and global.gameover=false{
-    var proceed = false;
     
-    if instance_exists(typeplant_obj){
-        with(typeplant_obj){ //Checar si alguna planta pasa el filtro para que pueda disparar
-            if collision_rectangle(other.x-25, other.y-20, 256, other.y+20,self, false, false)
-            and canhit == true
-            and sprite_index!=setasolar1_spr
-            and sprite_index!=setasolarsleep_spr
-            and sprite_index!=setasolarsun1_spr
-            and sprite_index!=setamiedica3_spr{
+    if (timer < timer_max){
+        timer++;
+    }else{
+        timer = 0;
+        
+        var proceed = false;
+        
+        if (hipno){
+            
+            // Look for no hypno zombies
+            if (collision_zombie_rectangle(x + 25, y-45, 1100, y+20)) proceed = true;
+        }else{
+            
+            if (collision_rectangle(x-25, y-45, 256, y+20,pumpkin_obj, false, false)){
                 proceed = true;
-                break;
+            }else{
+                var _plants = ds_list_create();
+                collision_rectangle_list(x-25, y-20, 256, y+20, typeplant_obj, false, false, _plants, false)
+        
+                for (var i = 0; i < ds_list_size(_plants); i++){
+                    
+                    with(_plants[| i]){ //Checar si alguna planta pasa el filtro para que pueda disparar
+                        
+                        if (canhit){
+                            proceed = true;
+                            break;
+                        }
+                    }
+                }
+                
+                ds_list_destroy(_plants);
             }
+            
+            // Looks for hypno zombies
+            var _zombies = ds_list_create();
+            collision_rectangle_list(x-25, y-20, 256, y+20, eatfather_obj, false, false, _zombies, false)
+    
+            for (var i = 0; i < ds_list_size(_zombies); i++){
+                
+                with(_zombies[| i]){ //Checar si alguna planta pasa el filtro para que pueda disparar
+                    
+                    if (hipno and ignore == false){
+                        proceed = true;
+                        break;
+                    }
+                }
+            }
+            
+            ds_list_destroy(_zombies);
         }
+        
+        
+        if (proceed){
+            disparando = true;
+        }else{
+            disparando = false;
+            shooted = false;
+        }
+                
+        
     }
     
-    if (proceed or collision_rectangle(x-25, y-45, 256, y+20,pumpkin_obj, false, false)){
-        hspeed=0
-        disparando=true
-        if stop=false and gameover=false{image_speed=(motivated*0.08)+0.16/(1+congelado)}
-    
-        if image_index>=10 and image_index<=12 and shooted=false{
-            shooted=true
+    if (disparando){
+        
+        hspeed = 0;
+        
+        if (stop==false and gameover==false){
+            image_speed = 0.16 * speed_factor;
+        }
+        
+        if (image_index>=10 and image_index<=12){
             
-            with(instance_create(x-65,y-55,papel_obj)){
+            var _proj = papel_obj;
             
-                color = other.image_blend;
+            if (hipno) _proj = papel_hipno_obj;
+            
+            if (!shooted){
+                shooted=true;
+                with(instance_create_depth(x-65*image_xscale,y-55, depth - 1, _proj)){
+                
+                    color = other.image_blend;
+                } 
             }
+            
+        }else{
+            shooted = false;
         }
         
         if image_index>=0 and image_index<=2{shooted=false}
-    }else{
-        shooted=false;
-        disparando=false;
     }
 }else{
     shooted=false;
     disparando=false;
 }
-

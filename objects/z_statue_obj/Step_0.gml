@@ -43,16 +43,20 @@ if warn==false{
 }
 
 //AUTODESTRUCCION
-if destroyself=true and global.gameover=false{vida -= 3; shake=1; spawnzombie=1}
+if (destroyself and !global.gameover and !hipno){
+    vida -= 3;
+    shake=1;
+    spawnzombie=1
+}
 
 //SPRITES
 if control_obj.multijugador{
-     if vida>400{sprite_index=estatua1_spr}
-    else if vida>200{sprite_index=estatua2_spr}
+     if (vida>400){sprite_index=estatua1_spr}
+    else if (vida>200){sprite_index=estatua2_spr}
     else{sprite_index=estatua3_spr}
 }else{
-    if vida>200{sprite_index=estatua1_spr}
-    else if vida>100{sprite_index=estatua2_spr}
+    if (vida>200){sprite_index=estatua1_spr}
+    else if (vida>100){sprite_index=estatua2_spr}
     else{sprite_index=estatua3_spr}
 }
 //Stuff
@@ -60,26 +64,54 @@ timecongelado=0
 timestop=0
 congelado=true
 
-if localkami==true
-and warn_rush==true
-and hspeed>=-1{vida=0}
+if (localkami==true and warn_rush==true and hspeed>=-1) vida=0;
 
 //NORMAL
 if (vida <= 0){
-    if (spawnzombie > 0.5){
-        if control_obj.kamistatues==true{with(instance_create(x,y,choose(z_zombie_obj,z_conehead_obj,z_headbox_obj,z_buckethead_obj))){image_alpha=0; horde_id=other.horde_id; walkspeed=random_range(-0.6,-1.2)}}
-        else{with(instance_create(x,y,z_zombie_obj)){horde_id=other.horde_id; image_alpha=0}}
-        audio_play_sound(choose(zombieambient5_snd,zombieambient6_snd),1.2,false)
+    if (spawnzombie > 0.5 || hipno){
+        if (control_obj.kamistatues){
+            
+            var _zombie = choose(z_zombie_obj,z_conehead_obj,z_headbox_obj,z_buckethead_obj)
+            var _inst = instance_create_depth(x,y, depth,_zombie);
+            
+            with(_inst){
+                image_alpha=0; 
+                horde_id=other.horde_id;
+                walkspeed=random_range(-0.6,-1.2)
+                
+                if (other.hipno){
+                    
+                    set_hipno(other.hipno_perma, other.hipno_time)
+                }
+            }
+        }else{
+            with(instance_create_depth(x,y,depth,z_zombie_obj)){
+                horde_id=other.horde_id;
+                
+                if (other.hipno){
+                    
+                    set_hipno(other.hipno_perma, other.hipno_time)
+                }
+                
+                image_alpha=0
+            }
         }
-    repeat(5){instance_create(x+random_range(-20,20),y+random_range(-15,15)+30*water,pedazoroto_obj)}
-    instance_create(x,y-60+30*water,destroygrave_obj)
-    audio_play_sound(choose(piedraded_snd,piedraded2_snd),1.2,false)
+        
+        audio_play_sound(choose(zombieambient5_snd,zombieambient6_snd),1.2,false)
+    }
+    
+    repeat(5){
+        instance_create_depth(x+random_range(-20,20),y+random_range(-15,15)+30*water, depth - 1,pedazoroto_obj)
+    }
+    
+    instance_create_depth(x,y-60+30*water, depth - 50,destroygrave_obj)
+    audio_play_sound(choose(piedraded_snd,piedraded2_snd),1,false)
     zombiedrop(false);
     instance_destroy();
 }
 
-if global.nivelterminado=true{
-spawnzombie=0
-vida=0
+if (global.nivelterminado){
+    spawnzombie=0
+    vida=0
 }
 

@@ -13,7 +13,10 @@ function initialize_tile_objs(){
 		GRAVESTONE_EXPLOSION,
 		GRAVESTONE_MINIGAME,
         GRAVESTONE_SOUL,
-        DR_HEALS
+        DR_HEALS,
+        PUDDLE_WATER_INCOMPLETE,
+        PUDDLE_WATER,
+        PUDDLE_POISON
 	}
 	
 	global.tile_objects = [
@@ -124,7 +127,31 @@ function initialize_tile_objs(){
             yy: 20,
             
             vars: []
+        },
+        //water puddle incomplete
+        {
+            object: charco0_obj,
+            
+            xx: 0,
+            yy: 30,
+            
+            vars: []
+        },
+        {//water puddle
+            object: charco_obj,
+            
+            xx: 0,
+            yy: 30,
+            
+            vars: []
+        },
+        {//poison puddle
+            object: poisontile_obj,
+            
+            xx: 0,
+            yy: 30,
+            
+            vars: []
         }
-        
 	]
 }

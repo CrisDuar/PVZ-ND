@@ -14,3 +14,7 @@ useDegradeSprites = true;
 
 spawnTimeMax = 60 * random_range(0.5, 2.5);
 spawnTime = spawnTimeMax;
+
+grave_explode = function (){
+    vida=0
+}

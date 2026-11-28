@@ -14,11 +14,11 @@ function init_row_and_tiles(){
     
     switch(control_obj.stage){
         case 0:
-            spawn_tiles(pastoinv_obj,"","","","",2,3)
+            spawn_tiles(pastoinv_obj,,,,,2,3)
         break
         
         case 1:
-            spawn_tiles(pastoinv_obj,"","","","",1,4)
+            spawn_tiles(pastoinv_obj,,,,,1,4)
         break
 		
 		default:
@@ -26,9 +26,9 @@ function init_row_and_tiles(){
         break
         
         case 3:
-            spawn_tiles(pastoinv_obj,"","",0.85,"",0,2,70,0.99)
-            spawn_tiles(pastoinv_obj,"","",0.85,true,0,2,252,0.99)
-            spawn_tiles(pastoinv_obj,"","",0.85,"",0,2,448,0.99)
+            spawn_tiles(pastoinv_obj,,,0.85,,0,2,70,0.99,)
+            spawn_tiles(pastoinv_obj,,,0.85,true,0,2,252,0.99,,2)
+            spawn_tiles(pastoinv_obj,,,0.85,,0,2,448,0.99,,4)
             
             zombispawn_obj.rows_arr = [152, 236, 339, 422, 527, 615];
             zombispawn_obj.ref_list = [152, 236, 339, 422, 527, 615];

@@ -1,5 +1,7 @@
 depth=-y-10;
 image_index=random_range(0,image_number-1)
+
+speed_factor = 1
 surf=-1
 
 vida = 100
@@ -7,8 +9,12 @@ puertavida=0
 
 maxhp_door=0
 maxhp = 100
+
+hand_hp = 30;
+
 name_esp="Zombi"
 name_eng="Zombie"
+
 alarm[4]=60*random_range(5,30)
 
 horde_state=true//Aporta a la horda o no
@@ -26,10 +32,16 @@ morpho_t = 0
 morpho_a = true
 
 hipno=false
+hipno_perma = false;
+hipno_time = 0;
+
+// Can plants detect this zombie?
+ignore = false
 
 damage=0
 motivated=false
 kelp=false
+// Can the zombie drop money?
 money=true
 bite=false
 
@@ -77,18 +89,31 @@ goopstun = 0
 electro=false
 electroimg=0
 
+// Dying animation
 headspr=0
+headx = -25
+heady = -92
 bodyspr=zombieded_spr
 handspr=0
+handx = 0
+handy = -30
 waitsprite=choose(zombiequieto_spr,zombiequieto2_spr)
 
+//Properties
 eatgarlic=true
+canmotivation = true;
 canspeed=true
 tradie=true
 canhand=true
 canfreeze=true
 canwater=true
 canwateranim=true
+canhipno = true;
+
+// Can be pushed by the wind?
+canwind = true;
+// Is being pushed by the wind?
+pushed = false;
 
 isdoor=false
 
@@ -100,6 +125,51 @@ sun_t = 0;
 sun_tm = 60;
 
 init = false;
+
+//When killed by an explosion
+do_explode = false
+explo_resistant = false
+explo_dmg = 500
+
+zombie_init = function (){
+    // Do something
+}
+
+zombie_explode = function(){
+    
+    if (explo_resistant and vida - explo_dmg > 0){
+        
+        vida -= explo_dmg;
+        exit;
+    }
+    
+    var _spr = zombiequemado_spr;
+    
+    if (soltarbrazo) _spr = zombiequemado2_spr
+    
+    with(instance_create(x,y,quemado_obj)){
+        sprite_index = _spr;
+        depth = other.depth;
+        image_xscale = other.image_xscale
+        water=other.water
+    }
+    
+    zombie_sunbean(sunmode, vida + puertavida)
+    
+    zombiedrop(false);
+    do_explode = true;
+    vida = 0
+}
+
+zombie_freeze = function (_frozen_time = 10, _stop_time = 15, _dmg = 10){
+    if (frozenstop<60*_frozen_time) frozenstop = 60*_frozen_time;
+        
+    if (timecongelado<60*_stop_time)timecongelado=60*_stop_time;
+        
+    if control_obj.invisible==false image_alpha=0.5
+    vida -= _dmg
+}
+
 
 //Sunny zombies challenge
 if (control_obj.gameplay_modifier[3]) sunmode = 2;

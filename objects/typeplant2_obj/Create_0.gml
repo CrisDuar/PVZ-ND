@@ -66,3 +66,33 @@ if (global.nivelterminado == false){
 
 init = false;
 
+plant_explode = function (){
+    if (inmo == false){
+        with(instance_create_depth(x,y, depth,burnedplant_obj)){
+            
+            if (other.burned_sprite == noone){
+                sprite_index=other.sprite_index
+            }else{
+                sprite_index=other.burned_sprite
+            }
+            image_index=other.image_index
+            depth=other.depth;
+        }
+        
+        vida=0
+    }
+}
+
+plant_burned = function (_molotov = false){
+    
+    if (_molotov and in_danger){
+        
+        audio_play_sound(escudo_snd, 1, false)
+        exit;
+    }
+
+    with(instance_nearest(x,y,pastoinv_obj)){
+        instance_create(x,y+30-offset,fuego_obj)
+        instance_create(x,y-offset,destroygrave_obj)
+    }
+}

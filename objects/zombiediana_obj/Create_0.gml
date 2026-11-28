@@ -15,4 +15,4 @@ c_frost=c_white
 canfreeze=false
 canhand=false
 caneat=false
-
+canhipno = false;

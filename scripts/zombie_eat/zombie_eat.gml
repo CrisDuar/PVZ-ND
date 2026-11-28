@@ -20,16 +20,22 @@ function zombie_eat() {
 	if check{
 	    comiendo=true
 	    var colobj = _list[| 0]
-    
+        var cancel_eat = false
+        
 	    with(colobj){
     
-	        var cancel_eat = false
-        
 	        if (sprite_index==setamiedica3_spr and other.water==false and other.object_index!=boss3_obj)
 	        or (sprite_index==nenufar_spr and distance_to_object(typeplant_obj)<20 and distance_to_object(ghostpepper_obj)>=20)
 	        or (object_index==ghostpepper_obj){
 	            cancel_eat = true
 	        }
+            
+            if (object_is_ancestor(object_index, eatfather_obj)){
+                
+                if (hipno == other.hipno){
+                    cancel_eat = true;
+                }
+            }
         
 	        ///HIPNO
 	        /*if (object_get_parent(object_index) == eatfather_obj) or (object_get_parent(object_index) == eatfather_shield_obj){
@@ -42,13 +48,13 @@ function zombie_eat() {
 	            if (obj == eatfather_obj) cancel_eat = true
 	        }*/
         
-	        if (cancel_eat){
-	            with(other){
-	                comiendo=false
-	                exit;
-	            }
-	        }
+	        
 	    }
+        
+        if (cancel_eat){
+            comiendo = false;
+            exit;
+        }
     
 	    //hacer que las plantas escudo se dejen de mover
 	    with(colobj){
@@ -91,7 +97,19 @@ function zombie_eat() {
                 }
                 
 	            with(colobj){
-	                vida -= other.eat_dmg
+                    
+                    if variable_instance_exists(id, "puertavida"){
+                        
+                        if (puertavida > 0){
+                            puertavida -= other.eat_dmg;
+                        }else{
+                            vida -= other.eat_dmg
+                        }
+                        
+                    }else{
+                        vida -= other.eat_dmg
+                    }
+                    
 	                image_alpha=0.5
                 
 	                switch(object_index){

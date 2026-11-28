@@ -1,11 +1,22 @@
 event_inherited();
 
-if sprite_index=imgshot
-{img=0.24+(0.02*cadencia)}else{img=0.16}
+if (sprite_index == imgshot){ 
+    img = 0.24 + (0.02*cadencia)
+}else{
+    img = 0.16
+}
 
-if time<=0
-and sprite_index=imgidle{
-    if global.gameover=false and global.nivelterminado=false and global.iniciogame=true{
+if (time<=0 and sprite_index=imgidle){
+    if (!global.gameover and !global.nivelterminado and global.iniciogame){
+        
+        if (detect_zombies()){
+            sprite_index=imgshot
+            image_index=0
+        }
+        
+        // TODO: Add the special functions to detect zombies to these plants vvv
+        
+        /*
         if object_index=tripitidora_obj{
             if collision_line(x+40, top, maxdistance, y-100,parentattack_obj, false, false)
             or collision_line(x+10, y, maxdistance, y,parentattack_obj, false, false)
@@ -55,7 +66,7 @@ and sprite_index=imgidle{
                 image_index=0
                 if variable_instance_exists(id, "shooting"){shooting = true;}
             }
-        }
+        }*/
     }
     time=60*random_range(1.5,2)
 }else{

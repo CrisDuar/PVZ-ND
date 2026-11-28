@@ -2,7 +2,7 @@ event_inherited();
 
 if vida>30{if comiendo=false{sprite_index=imp1_spr}else{sprite_index=impeat1_spr}}
 if vida<=30{if comiendo=false{sprite_index=imp2_spr}else{sprite_index=impeat2_spr}}
-
+/*
 if vida <= 0 or global.nivelterminado=true{
     with(instance_create(x-25,y-42+30*water,popdrop_obj)){
         audio_play_sound(pophead_snd,1,false);

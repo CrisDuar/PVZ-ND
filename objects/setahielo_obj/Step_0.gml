@@ -6,7 +6,9 @@ if time>60*1.5{
     audio_play_sound(zombifrost_snd,1,false)
     with(instance_create(0,0,fadeout_obj)){color=c_white}
     if instance_exists(eatfather_obj){
-        with(eatfather_obj){event_perform(ev_collision,freeze_obj)}
+        with(eatfather_obj){
+            if (!hipno) zombie_freeze();
+        }
     }
     
     if instance_exists(molotov_obj){

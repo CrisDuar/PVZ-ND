@@ -1,5 +1,7 @@
 event_inherited();
 
+// TODO: Improve the non hpynotized zombies detection.
+
 if global.gameover=false{
     if atackcall<1200{
         if stop=false and x<=1115{
@@ -7,7 +9,7 @@ if global.gameover=false{
         }
     }else{
         atackcall=0;
-        if instance_exists(typeplant_obj){
+        if (hipno == false and instance_exists(typeplant_obj)) || (hipno == true and instance_number(eatfather_obj) - instance_number(zombiediana_obj) > 1){
             image_index=0
             state=1
         }
@@ -30,9 +32,21 @@ switch(state){
         if image_index>=11{
             
             if atack=false{
-                if instance_exists(typeplant_obj){
-                    with(instance_create(x-20,y-60,sectatomb_obj)){
-                        obj = instance_nearest(x,y,typeplant_obj)
+                
+                audio_play_sound(spell_snd, 1, false);
+                
+                if (hipno){
+                    if instance_number(eatfather_obj) - instance_number(zombiediana_obj) > 1{
+                        with(instance_create(x+20,y-60,sectatomb_hipno_obj)){
+                            obj = instance_nth_nearest(x,y,eatfather_obj, 2)
+                            origin = other.id;
+                        }
+                    }
+                }else{
+                    if instance_exists(typeplant_obj){
+                        with(instance_create(x-20,y-60,sectatomb_obj)){
+                            obj = instance_nearest(x,y,typeplant_obj)
+                        }
                     }
                 }
                 atack=true

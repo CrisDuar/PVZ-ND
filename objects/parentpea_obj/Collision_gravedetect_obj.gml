@@ -57,6 +57,10 @@ if (_ev == -1){
 		if broke != -1{
 		    with(instance_create(x,y+yy,globalbroke_obj)){sprite_index=other.broke}
 		}
+        
+        if (drop_on_collision){
+            drop(x,y,sprite_index,image_index,false,color,y+60,depth)
+        }
 		
 		instance_destroy();
 	}
