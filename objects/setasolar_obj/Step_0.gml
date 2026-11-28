@@ -49,6 +49,7 @@ if sprite_index==setasolargrow_spr and image_index>=image_number-1{
     spr_idle=setasolar2_spr
     spr_prod1=setasolarsun2_spr
     d_grow=true
+    canhit = true;
     sprite_index=spr_idle
 }
 //}else{sprite_index=setasolarsleep_spr}

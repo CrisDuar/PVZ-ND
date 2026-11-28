@@ -1,5 +1,6 @@
 event_inherited();
 cancoffee=true
+canhit = false;
 
 t_sun=30*60
 spr_idle=setasolar1_spr

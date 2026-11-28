@@ -4,7 +4,9 @@ depth=-y+30
 if sleep==false{
     if state!=0{
         cadencia=0
+        canhit = false;
     }else{
+        canhit = true;
         cadencia=1
     }
     
@@ -24,9 +26,29 @@ if sleep==false{
         }
     }
     
+    var _check = false;
+    
+    if (checkZombies_t < checkZombies_tmax){
+        checkZombies_t++;
+    }else{
+        
+        checkZombies_t = 0;
+        
+        var _zombies = ds_list_create();
+        var _am = collision_circle_list(x, y-30, 125, eatfather_obj, true, false, _zombies, false);
+        
+        if (_am > 0){
+            _check = collision_zombie_check(_zombies);
+        }else{
+            _check = false;
+        }
+        
+        ds_list_destroy(_zombies)
+        
+    }
     
     
-    if (collision_circle(x, y-30, 125, eatfather_obj, true, false) and distance_to_object(pumpkin_obj)>0){//si tiene un zombi cerca
+    if (_check and distance_to_object(pumpkin_obj)>0){//si tiene un zombi cerca
         if state=0{
             disparando=false
             state=1
@@ -54,5 +76,6 @@ if sleep==false{
     }
 }else{
     sprite_index=setamiedicasleep_spr
+    canhit = true;
 }
 
