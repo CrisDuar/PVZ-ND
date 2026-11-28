@@ -89,6 +89,14 @@ goopstun = 0
 electro=false
 electroimg=0
 
+// Burned
+fire = false;
+firetime = 0
+firefreq_time = 0;
+firefreq = 15
+firedmg = 5;
+canfire = true;
+
 // Dying animation
 headspr=0
 headx = -25
@@ -168,6 +176,11 @@ zombie_freeze = function (_frozen_time = 10, _stop_time = 15, _dmg = 10){
         
     if control_obj.invisible==false image_alpha=0.5
     vida -= _dmg
+}
+
+zombie_burn = function (_time){
+    
+    if (firetime < 60 * _time) firetime = 60 * _time;
 }
 
 

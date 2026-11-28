@@ -17,6 +17,7 @@ function set_hipno(_perma = true, _time = 10) {
 	imagespeed1 *= 1.25
     
     audio_play_sound(hypno_snd, 1, false);
+    audio_play_sound(sweep_snd, 1, false);
 }
 
 function remove_hipno(){

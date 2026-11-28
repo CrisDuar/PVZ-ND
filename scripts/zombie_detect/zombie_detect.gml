@@ -42,3 +42,21 @@ function collision_zombie_rectangle(_x1, _y1, _x2, _y2){
     ds_list_destroy(_zombies)
     return _result
 }
+
+function detect_hypno_zombies(_hypno){
+    
+    
+    var _result = false
+    
+    with(eatfather_obj){
+        
+
+        if (hipno == _hypno and canhipno == true){
+        
+            _result = true;
+            break;
+        }
+    }
+    
+    return _result;
+}

@@ -6,7 +6,7 @@ if !instance_exists(obj){
     instance_destroy();
 } else{
     
-    if (obj == origin || obj.hipno == true){
+    if (obj == origin || obj.hipno == true || obj.canhipno == false){
         
         obj = instance_nth_nearest(x,y,eatfather_obj, tries);
         x1 = x

@@ -8,7 +8,10 @@ maxhp = 100
 walkspeed=-0.35
 imagespeed2=0.22
 waitsprite=zomtorch0_spr
-fire=true
+
+torch_fire=true
+burn_timer = 0
+burn_timer_max = 15
 
 name_esp="Zombi Antorcha"
 name_eng="Torch Zombie"

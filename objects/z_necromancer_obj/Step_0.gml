@@ -9,7 +9,7 @@ if global.gameover=false{
         }
     }else{
         atackcall=0;
-        if (hipno == false and instance_exists(typeplant_obj)) || (hipno == true and instance_number(eatfather_obj) - instance_number(zombiediana_obj) > 1){
+        if (hipno == false and instance_exists(typeplant_obj)) || (hipno == true and detect_hypno_zombies(false)){
             image_index=0
             state=1
         }
@@ -36,7 +36,7 @@ switch(state){
                 audio_play_sound(spell_snd, 1, false);
                 
                 if (hipno){
-                    if instance_number(eatfather_obj) - instance_number(zombiediana_obj) > 1{
+                    if (detect_hypno_zombies(false)){
                         with(instance_create(x+20,y-60,sectatomb_hipno_obj)){
                             obj = instance_nth_nearest(x,y,eatfather_obj, 2)
                             origin = other.id;

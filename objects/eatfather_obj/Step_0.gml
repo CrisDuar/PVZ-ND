@@ -123,6 +123,8 @@ image_blend = c_white
 
 if (congelado) image_blend = multiply_colors(image_blend, c_frost);
     
+if (fire) image_blend = multiply_colors(image_blend, make_colour_rgb(255, 153, 0));
+    
 if (hipno) image_blend = multiply_colors(image_blend, make_colour_rgb(198, 107, 198));
     
 if (gooptime > 0 and canpoison) image_blend = multiply_colors(image_blend, make_colour_rgb(122, 71, 155));
@@ -178,7 +180,7 @@ if (instance_exists(z_rally_obj) or control_obj.gameplay_modifier[4]){
 }
 
 //velocidad
-speed_factor = (1 - 0.5*congelado + 0.5*motivated + 0.25*electro)
+speed_factor = (1 - 0.5*congelado + 0.5*motivated + 0.25*electro + 0.75 * fire)
 
 if (stop or (global.gameover and !gameover)){
     
@@ -223,6 +225,47 @@ if timestop>0{
     timestop=0
 }
 
+// GET BURNED
+if (canfire){
+    
+    if (firetime > 0){
+        
+        if (congelado){
+            timecongelado = 0;
+            frozenstop = 0;
+            firetime = 0;
+        }
+        
+        fire = true;
+        
+        if (firefreq_time < firefreq){
+            firefreq_time++;
+        }else{
+            
+            vida -= firedmg;
+            firefreq_time = 0;
+            image_alpha = 0.5
+            //audio_play_sound(pea_impact_snd, 1, false);
+            var _fire = audio_play_sound(fire_impact_snd, 1, false)
+            audio_sound_pitch(_fire, random_range(0.8, 1.2));
+            
+            part_particles_create(control_obj.part, random_range(bbox_left, bbox_right), random_range(bbox_bottom, bbox_top), control_obj.p4, 10)
+        }
+        
+        // Particles
+        if (global.videoq > 1) part_particles_create(control_obj.part, random_range(bbox_left, bbox_right), random_range(bbox_bottom, bbox_top), control_obj.p4, 1)
+        
+    }else{
+        
+        fire = false;
+        firefreq_time = 0;
+    }
+    
+}else{
+    firefreq_time = 0;
+    fire = false;
+}
+
 //CONGELARSE
 if (canfreeze){
     // Slow down
@@ -251,6 +294,7 @@ if (canfreeze){
         }
     }
 }else{
+    dropice = true;
     frozenstop=0
     timecongelado=0
     congelado=false
