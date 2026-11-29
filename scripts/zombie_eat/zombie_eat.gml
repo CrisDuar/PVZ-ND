@@ -129,9 +129,9 @@ function zombie_eat() {
                             with(other){
                                 set_hipno(false, 15)
                             }
+                            
+                            vida = 0;
                         }
-                        
-                        vida = 0;
                         
                     break
                 
