@@ -31,6 +31,7 @@ if (torch_fire){
                     }
                 }
             }
+            ds_list_destroy(_zombies)
         }else{
             
             var obj1 = collision_rectangle(x, y-30, x-70, y+10,typeplant2_obj, false, false)
@@ -38,6 +39,21 @@ if (torch_fire){
             
             if (obj1){with(obj1){plant_burned(false)}}
             if (obj2){with(obj2){event_perform(ev_collision,firespawn_obj)}}
+            
+            // Burn hipno zombies
+            var _zombies = ds_list_create();
+            collision_rectangle_list(x, y-30, x - 70, y+10, eatfather_obj, false, false, _zombies, false);
+            
+            for (var i = 0; i < ds_list_size(_zombies); i++){
+                    
+                with(_zombies[| i]){
+                    
+                    if (hipno == true){
+                        zombie_burn(5);
+                    }
+                }
+            }
+            ds_list_destroy(_zombies)
         }
     }
     
