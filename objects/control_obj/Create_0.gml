@@ -76,27 +76,11 @@ enum brain_busters {
     EXPLOSIVE,
     EXPRESS_DELIVERY,
     INVISIGHOUL,
-    FRIENDLY_FIRE
+    FRIENDLY_FIRE,
+    _LENGTH
 }
 
-/*
- * Toxic
- * Rolling heads
- * Satiated
- * Sunny zombies
- * Motivated
- * Gift
- * Indecisive (zombies change lanes)
- * Earthquake
- * Healthy Veggies
- * Big Trouble
- * Explosive
- * Express delivery
- * Invisighoul
- * Friendly fire
-*/
-
-gameplay_modifier = array_create(16, 0);
+gameplay_modifier = array_create(brain_busters._LENGTH, 0);
 
 gm_indecisive_timer = 0;
 gm_indecisive_timer_max = 15 * 60;
