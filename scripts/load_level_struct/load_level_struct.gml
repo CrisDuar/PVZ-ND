@@ -237,7 +237,7 @@ function load_level_struct(_struct, _online = false){
 				
 				for (var k = 0; k < array_length(_rows[_data.row]); k++){
 					
-					_z_rows[k] = _struct.rw[_rows[_data.row][k]]
+					_z_rows[k] = rows_arr[_rows[_data.row][k]]
 				}
 				
 				//_z_rows contains the possible rows where the zombie can spawn.

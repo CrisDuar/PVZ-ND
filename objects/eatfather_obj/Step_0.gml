@@ -84,7 +84,7 @@ if (gameover){ //If the zombie caused the game over
     depth=-y-dpth;
 }
 
-if (control_obj.gameplay_modifier[14]==false){
+if (control_obj.gameplay_modifier[brain_busters.INVISIGHOUL]==false){
     if (image_alpha<1) image_alpha+=0.05
 }else{
     if (!gameover){
