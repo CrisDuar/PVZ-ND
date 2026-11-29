@@ -123,6 +123,8 @@ image_blend = c_white
 
 if (congelado) image_blend = multiply_colors(image_blend, c_frost);
     
+if (motivated) image_blend = multiply_colors(image_blend, c_orange);
+
 if (fire) image_blend = multiply_colors(image_blend, make_colour_rgb(255, 153, 0));
     
 if (hipno) image_blend = multiply_colors(image_blend, make_colour_rgb(198, 107, 198));
@@ -242,6 +244,7 @@ if (canfire){
             firefreq_time++;
         }else{
             
+            zombie_sunbean(sunmode, firedmg);
             vida -= firedmg;
             firefreq_time = 0;
             image_alpha = 0.5
@@ -314,7 +317,8 @@ if (gooptime>0){
             goopdmg=30
             part_particles_create(control_obj.part, x+random_range(-3,3), y-20+random_range(-3,3), control_obj.p5, 3);
             vida-=5;
-            if control_obj.invisible==false image_alpha=0.5;
+            zombie_sunbean(sunmode, 5);
+            image_alpha=0.5;
             audio_play_sound(choose(pea_impact_snd,pea_impact2_snd),1,false)
         }
         

@@ -176,6 +176,8 @@ zombie_freeze = function (_frozen_time = 10, _stop_time = 15, _dmg = 10){
         
     if control_obj.invisible==false image_alpha=0.5
     vida -= _dmg
+    
+    zombie_sunbean(sunmode, _dmg)
 }
 
 zombie_burn = function (_time){

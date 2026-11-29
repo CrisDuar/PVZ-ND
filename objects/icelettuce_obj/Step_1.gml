@@ -10,7 +10,7 @@
         //instance_create(x,y,freezesmall_obj)
         
         var _zombies = ds_list_create()
-        collision_rectangle_list(other.x-60, other.y, other.x+60, other.y+27, self, true, false, _zombies, false)
+        collision_rectangle_list(other.x-60, other.y, other.x+60, other.y+27, eatfather_obj, true, false, _zombies, false)
         
         for(var i = 0; i < ds_list_size(_zombies); i++){
             
