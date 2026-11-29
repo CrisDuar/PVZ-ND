@@ -46,6 +46,7 @@ function load_level_struct(_struct, _online = false){
     control_obj.rain = struct_get_default(_struct, "rain", control_obj.rain)
     control_obj.stage = struct_get_default(_struct, "stage", control_obj.stage)
     control_obj.daytime = struct_get_default(_struct, "daytime", control_obj.daytime)
+    control_obj.kamistatues = struct_get_default(_struct, "kamistatues", control_obj.kamistatues)
     
     init_row_and_tiles()
     /*
