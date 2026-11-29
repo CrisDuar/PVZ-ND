@@ -13,3 +13,7 @@ poison=false
 poisontime=0
 particle=0
 
+plant_burned = function (_molotov = false){
+    
+    // @description Ignores fire damage.
+}
