@@ -23,6 +23,7 @@ zombie_dead = function (){
         image_blend=other.image_blend;
         water=other.water
         image_xscale = other.image_xscale;
+        image_alpha = other.image_alpha * other.lph_mod;
     }
     
     zombiedrop(money)

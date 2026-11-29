@@ -61,6 +61,24 @@ gravesTypes = [
 
 //Brains (Gameplay Modifiers)
 
+enum brain_busters {
+    TOXIC,
+    ROLLING_HEADS,
+    SATIATED,
+    SUNNY_ZOMBIES,
+    MOTIVATED,
+    REST_IN_PEAS,
+    INDECISIVE,
+    EARTHQUAKE,
+    HEALTHY_VEGGIES,
+    BIG_TROUBLE,
+    LITTLE_ZOMBIE,
+    EXPLOSIVE,
+    EXPRESS_DELIVERY,
+    INVISIGHOUL,
+    FRIENDLY_FIRE
+}
+
 /*
  * Toxic
  * Rolling heads
@@ -75,9 +93,10 @@ gravesTypes = [
  * Explosive
  * Express delivery
  * Invisighoul
+ * Friendly fire
 */
 
-gameplay_modifier = array_create(15, 0);
+gameplay_modifier = array_create(16, 0);
 
 gm_indecisive_timer = 0;
 gm_indecisive_timer_max = 15 * 60;

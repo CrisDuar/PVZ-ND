@@ -88,11 +88,11 @@ if (control_obj.gameplay_modifier[14]==false){
     if (image_alpha<1) image_alpha+=0.05
 }else{
     if (!gameover){
-        image_alpha = 0;
+        if (hipno) lph_mod = 0.5 else lph_mod = 0;
         
     }else{
         
-        if image_alpha<1 image_alpha+=0.05
+        if lph_mod<1 lph_mod+=0.05
     }
 }
 

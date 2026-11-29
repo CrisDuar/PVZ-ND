@@ -124,6 +124,15 @@ function zombie_eat() {
                     case tallnut_obj:
                     case pumpkin_obj:
                         if (global.videoq > 1) {repeat(3){instance_create(x,y-32,nutparticle_obj)}}
+                        
+                        if (control_obj.gameplay_modifier[brain_busters.FRIENDLY_FIRE]){
+                            with(other){
+                                set_hipno(false, 15)
+                            }
+                        }
+                        
+                        vida = 0;
+                        
                     break
                 
                     case plantorcha_obj:
