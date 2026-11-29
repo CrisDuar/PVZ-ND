@@ -127,7 +127,7 @@ function zombie_eat() {
                         
                         if (control_obj.gameplay_modifier[brain_busters.FRIENDLY_FIRE]){
                             with(other){
-                                set_hipno(false, 15)
+                                set_hipno(false, 25)
                             }
                             
                             vida = 0;
@@ -173,6 +173,12 @@ function zombie_eat() {
                         
                     break;
                 }
+                
+                if (object_is_ancestor(object_index, eatfather_obj)){
+                
+                   zombie_sunbean(sunmode, other.eat_dmg);
+               } 
+                   
             
                 if vida<=0{
             
