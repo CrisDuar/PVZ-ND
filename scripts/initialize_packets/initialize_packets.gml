@@ -499,8 +499,10 @@ function initialize_packets(){
 
 			plant: sunbean_obj, //Plant object
 			sprite: sunbean_spr, //Plant sprite
-			cost: 0,
-			timer: 30 //Recharge time
+			cost: 25,
+			timer: 30, //Recharge time
+            
+            tags: [packet_tags.SD_DISABLED]
 		}
 		
 	]

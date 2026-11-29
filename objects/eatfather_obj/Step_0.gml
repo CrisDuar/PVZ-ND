@@ -371,27 +371,7 @@ if (!gameover){
         
         if (tradie){
             
-            if (do_explode == false){
-                with(instance_create(x,y,zombieded_obj)){
-                    water=other.water
-                    image_blend=other.image_blend;
-                    sprite_index=other.bodyspr
-                    depth=other.depth-10
-                    image_xscale = other.image_xscale
-                }
-                zombiedrop(money);
-                
-                if (control_obj.gameplay_modifier[1] and hipno == false){
-                    with(instance_create_layer(x, y, "Instances", bowlinghead_obj)){
-                        image_blend = other.image_blend;
-                        
-                    }
-                }else{
-                    drop(x + headx*image_xscale, y + heady + 30*water, zombiehead_spr, headspr, true, image_blend, y, depth-10, image_xscale)
-                }
-            }
-            
-            instance_destroy();
+            zombie_dead();
         }
     }
 }
