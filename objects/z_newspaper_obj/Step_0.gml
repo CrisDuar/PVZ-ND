@@ -57,7 +57,7 @@ switch(state){
 }
 
 //NORMAL
-
+/*
 if vida <= 0 or global.nivelterminado=true{
     drop(x-25,y-92+30*water,zombiehead_spr,5,true,image_blend,y,depth-10)
     drop(x-25,y-92+30*water,lectorglasses_spr,0,true,image_blend,y,depth-10)
@@ -73,13 +73,18 @@ if vida <= 0 or global.nivelterminado=true{
     zombiedrop(money)
     instance_destroy();
 }
-
+*/
 //soltar el periódico
-
 if puertavida<=0 or vida<=0 or global.nivelterminado=true{
     if soltarproteccion=false{
         soltarproteccion=true
-        drop(x-40,y-30+30*water,newspaper_spr,0,true,image_blend,y,depth-10)
+        drop(x-40*image_xscale,y-30+30*water,newspaper_spr,0,true,image_blend,y,depth-10, image_xscale)
     }
+}
+
+//Soltar las gafas
+if (vida <=0 or global.nivelterminado){
+    
+    drop(x-25*image_xscale,y-92+30*water,lectorglasses_spr,0,true,image_blend,y,depth-10)
 }
 

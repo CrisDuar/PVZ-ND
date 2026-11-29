@@ -1,7 +1,5 @@
 event_inherited();
 
-// TODO: Improve the non hpynotized zombies detection.
-
 if global.gameover=false{
     if atackcall<1200{
         if stop=false and x<=1115{
@@ -71,11 +69,3 @@ switch(state){
         }
     break
 }
-
-//morir
-if vida <= 0 or global.nivelterminado=true{
-    with(instance_create(x,y,zombieded_obj)){sprite_index=sectario1ded_spr; image_blend=other.image_blend; water=other.water}
-    zombiedrop(money)
-    instance_destroy();
-}
-

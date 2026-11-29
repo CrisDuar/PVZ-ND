@@ -4,7 +4,6 @@ vida = 300
 maxhp = 300
 
 canhand=false
-tradie=false
 
 tiempo=60
 atackcall=300
@@ -17,3 +16,15 @@ waitsprite=sectario1quiet_spr
 name_esp="Zombi Necromante"
 name_eng="Necromancer Zombie"
 
+zombie_dead = function (){
+    
+    with(instance_create_depth(x,y, depth,zombieded_obj)){
+        sprite_index=sectario1ded_spr;
+        image_blend=other.image_blend;
+        water=other.water
+        image_xscale = other.image_xscale;
+    }
+    
+    zombiedrop(money)
+    instance_destroy();
+}

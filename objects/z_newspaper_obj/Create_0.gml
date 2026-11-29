@@ -6,10 +6,10 @@ vida = 150
 maxhp = 150
 puertavida = 50
 maxhp_door = 50
-tradie=false
-canhand=false
+
 hurtsnd=boxhurt_snd
 hurt2snd=boxhurt_snd
+
 resetimage=false
 sound=false
 state=0
@@ -17,3 +17,8 @@ state=0
 name_esp="Zombi Lector"
 name_eng="Newspaper Zombie"
 
+hand_hp = 0;
+
+headspr = 5;
+handspr = 7;
+bodyspr = lectorded_spr;
