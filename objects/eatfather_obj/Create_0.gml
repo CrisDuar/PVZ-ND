@@ -213,6 +213,13 @@ zombie_dead = function (){
     instance_destroy();
 }
 
+zombie_pierce_dmg = function (_dmg){
+    
+    image_alpha = 0.5;
+    vida -= _dmg;
+    zombie_sunbean(sunmode, _dmg)
+}
+
 
 //Sunny zombies challenge
 if (control_obj.gameplay_modifier[3]) sunmode = 1;

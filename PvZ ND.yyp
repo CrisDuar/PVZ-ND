@@ -1423,6 +1423,7 @@
     {"id":{"name":"pick_lock_seeds","path":"scripts/pick_lock_seeds/pick_lock_seeds.yy",},},
     {"id":{"name":"pick_random_lock_seeds","path":"scripts/pick_random_lock_seeds/pick_random_lock_seeds.yy",},},
     {"id":{"name":"pick_zombies","path":"scripts/pick_zombies/pick_zombies.yy",},},
+    {"id":{"name":"piercing_attack","path":"scripts/piercing_attack/piercing_attack.yy",},},
     {"id":{"name":"plant_eaten","path":"scripts/plant_eaten/plant_eaten.yy",},},
     {"id":{"name":"plant_return_sun","path":"scripts/plant_return_sun/plant_return_sun.yy",},},
     {"id":{"name":"player_generate_zom","path":"scripts/player_generate_zom/player_generate_zom.yy",},},
