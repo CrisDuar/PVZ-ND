@@ -246,7 +246,7 @@ function load_level_struct(_struct, _online = false){
 				//if (_data.typ != "z_flag_obj" and _data.typ != "z_rally_obj"){
 				if (_data.typ != zombies_id.ZOMBIE_FLAG and _data.typ != zombies_id.ZOMBIE_RALLY){
 					if !ds_map_exists(_zombie_prev, _data.typ){
-					    ds_map_add(_zombie_prev, _zombie, _data.num);
+					    ds_map_add(_zombie_prev, _data.typ, _data.num);
 					
 					}else{
 						_zombie_prev[? _data.typ] += _data.num;
@@ -264,12 +264,17 @@ function load_level_struct(_struct, _online = false){
 	if (_show_zombies){
 		var size = ds_map_size(_zombie_prev);
 		var key = ds_map_find_first(_zombie_prev);
+        
+        
+        show_debug_message("AMOUNT OF ZOMBIES")
+        show_debug_message(string(_z_total));
 	
 		for (var i = 0; i < size; i++;){
-		
-			//show_message("KEY: " + key)
-		
-			zombie_preview(key, clamp(round((_zombie_prev[? key] * 15)/_z_total), 1, 5))
+            
+            var _amount = clamp(round((_zombie_prev[? key] * 15)/_z_total), 1, 5);
+            var _zombie_inst = global.zombies_packets[key].zombie;
+            
+			zombie_preview(_zombie_inst, _amount)
 	   
 			key = ds_map_find_next(_zombie_prev, key);
 		}
