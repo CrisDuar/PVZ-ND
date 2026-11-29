@@ -35,6 +35,11 @@ if (_ev == -1){
 	
 	var _is_shield = false;
 	var _dmg = dmg_zom;
+    
+    if (dmg_nerf){
+        
+        if (other.nerf_damage) _dmg = dmg_zom_reduced;
+    }
 	
 	with(other){
 		

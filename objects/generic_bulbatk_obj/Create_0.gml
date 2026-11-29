@@ -11,6 +11,9 @@ hit_zom = ds_list_create()
 dmg_zom = 120;
 maxhit_zom = 100;
 
+dmg_nerf = true
+dmg_zom_reduced = 20;
+
 bounce = true;
 
 broke= -1

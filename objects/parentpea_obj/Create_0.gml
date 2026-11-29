@@ -5,10 +5,11 @@ particle=peaparticle_spr
 snd = [pea_impact_snd, pea_impact2_snd];
 
 drop_on_collision = false;
-
+dmg_nerf = false
 
 //Zombie collision
 dmg_zom = 10;
+dmg_zom_reduced = 5;
 hit_zom = -1;//ds_list_create()
 maxhit_zom = 0;
 

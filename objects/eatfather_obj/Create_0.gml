@@ -1,6 +1,8 @@
 depth=-y-10;
 image_index=random_range(0,image_number-1)
 
+nerf_damage = false;
+
 speed_factor = 1
 surf=-1
 

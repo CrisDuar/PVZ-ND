@@ -16,3 +16,5 @@ canfreeze=false
 canhand=false
 caneat=false
 canhipno = false;
+
+nerf_damage = true;

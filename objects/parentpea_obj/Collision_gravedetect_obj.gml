@@ -30,6 +30,12 @@ if (_ev == -1){
 	#region Grave collision
 	
 	var _dmg = dmg_zom;
+    
+    if (dmg_nerf){
+        
+        if (other.nerf_damage) _dmg = dmg_zom_reduced;
+    }
+    
 	if (bounce) do_bounce();
 	on_collision();
 	
