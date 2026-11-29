@@ -2,7 +2,7 @@ c_frost=make_colour_rgb(137,217,255)
 sound=false
 water=false
 efecto=0
-alarm[0]=room_speed*5
+alarm[0]=60*5
 
 if image_blend!=c_white{
     image_speed=0.09

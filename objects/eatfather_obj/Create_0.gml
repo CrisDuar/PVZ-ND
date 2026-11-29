@@ -196,7 +196,7 @@ zombie_dead = function (){
             sprite_index=other.bodyspr
             depth=other.depth-10
             image_xscale = other.image_xscale
-            image_alpha = other.image_alpha * other.lph_mod;
+            image_alpha = other.lph_mod;
         }
         zombiedrop(money);
         

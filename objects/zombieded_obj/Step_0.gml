@@ -1,9 +1,5 @@
 if sprite_index!=dianaded_spr depth=-y;
 
-if control_obj.invisible==true{
-image_alpha=0
-}
-
 
 switch(sprite_index){
     default:
