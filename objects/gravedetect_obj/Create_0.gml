@@ -2,7 +2,6 @@ zominventory = [z_imp_obj,z_zombie_obj,z_headbox_obj,z_conehead_obj,z_buckethead
 image_speed=0
 maxVida = 700;
 vida = maxVida;
-image_speed=0
 canspawn=true
 spawned=false
 melon=0
