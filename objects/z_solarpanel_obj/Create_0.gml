@@ -1,4 +1,6 @@
 event_inherited();
+
+isdoor=true
 vida=320
 maxhp = 320
 puertavida=400

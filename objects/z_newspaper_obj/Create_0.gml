@@ -22,3 +22,5 @@ hand_hp = 0;
 headspr = 5;
 handspr = 7;
 bodyspr = lectorded_spr;
+
+isdoor = true;

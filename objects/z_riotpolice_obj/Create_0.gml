@@ -1,4 +1,5 @@
 event_inherited();
+isdoor=true
 hurtsnd=conohurt_snd
 hurt2snd=conohurt_snd
 
