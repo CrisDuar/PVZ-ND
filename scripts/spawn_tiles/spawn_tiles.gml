@@ -10,8 +10,19 @@
 /// @param  xsize
 /// @param  ysep
 /// spawn_tiles(obj, water, size, column, start)
-function spawn_tiles() {
-	var obj=argument[0];
+function spawn_tiles(obj = pastoinv_obj,
+                    st_column = 0, 
+                    max_column = 9, 
+                    ysize = 1,
+                    iswater = false, 
+                    st_row = 0, 
+                    max_row = 5, 
+                    start = 84, 
+                    xsize = 1, 
+                    ysep = 104,
+                    row_offset = 0) {
+	/*var obj=argument[0];
+    
 	var st_column=0
 	var max_column=9
 	var size=1
@@ -25,7 +36,7 @@ function spawn_tiles() {
 	size=argument2 //1
 	column=argument3 //5
 	start=argument4 //84*/
-
+/*
 	if(argument_count > 1) {if argument[1]!=""{st_column = argument[1]}}
 	if(argument_count > 2) {if argument[2]!=""{max_column = argument[2]}}
 	if(argument_count > 3) {if argument[3]!=""{size = argument[3]}}
@@ -35,22 +46,25 @@ function spawn_tiles() {
 	if(argument_count > 7) {if argument[7]!=""{start = argument[7]}}
 	if(argument_count > 8) {if argument[8]!=""{xsize = argument[8]}}
 	if(argument_count > 9) {if argument[9]!=""{ysep = argument[9]}}
-
+*/
 	buffer=0
 
 	for (var i=st_column; i<max_column; i++){//columnas
+        
 	    buffer=282+(90*xsize)*i
+        
 	    for (var j=st_row; j<max_row; j++){//rows/filas
-	        with(instance_create(buffer+41,start+(ysep*size)*j+49,obj)){
-	        column=i
-	        row=j
-	        water=iswater
-	        image_yscale=size
-	        image_xscale=xsize
-	        if water=true{
-	            snd1=aguaplant_snd
-	            snd2=aguaplant_snd
-	        }
+            
+	        with(instance_create(buffer+41,start+(ysep*ysize)*j+49,obj)){
+     	        column=i
+     	        row=j + row_offset
+     	        water=iswater
+     	        image_yscale=ysize
+     	        image_xscale=xsize
+     	        if water=true{
+     	            snd1=aguaplant_snd
+     	            snd2=aguaplant_snd
+     	        }
 	        }
 	    }
 	}

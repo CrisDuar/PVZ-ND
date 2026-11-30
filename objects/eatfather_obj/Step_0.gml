@@ -1,5 +1,7 @@
 if (!init){
     
+    zombie_init();
+    
     init = true;
     
     //Gameplay modifier
@@ -28,14 +30,14 @@ if (!init){
 }
 
 //GAME OVER
-if global.gameover=false{
+if (global.gameover==false){
     if x<=240{
         if control_obj.multijugador=false and room!=izombie_rm{
             audio_stop_all();
             game_over();
             
             gameover=true
-            garlic_yy=zombispawn_obj.f3
+            garlic_yy=zombispawn_obj.rows_arr[2]
             
         }else{
             audio_stop_all();
@@ -46,7 +48,13 @@ if global.gameover=false{
         }
     }
 }else{
-    if x<=140 and dogameover==false{
+    
+    //Stop all zombies that didn't cause the game over
+    if (!gameover){
+        stop = true;
+    }
+    
+    if (x<=140 and dogameover==false){
 
         timeline_index = game_over_tml
         timeline_position = 0;
@@ -61,11 +69,7 @@ if global.gameover=false{
     }
 }
 
-//el game over
-if gameover=false{//el resto
-    depth=-y-dpth;
-}else{
-//causante del game over
+if (gameover){ //If the zombie caused the game over
     depth=-99999
     
     congelado = 0
@@ -74,99 +78,140 @@ if gameover=false{//el resto
     gooptime = 0
     stop = false
     timestop = 0
+    
+}else{ //Everyone else
+    
+    depth=-y-dpth;
 }
 
-if control_obj.invisible==false{
-    if image_alpha<1 image_alpha+=0.05
+if (control_obj.gameplay_modifier[brain_busters.INVISIGHOUL]==false){
+    if (image_alpha<1) image_alpha+=0.05
 }else{
-    if gameover=false{
-        image_alpha=0
+    if (!gameover){
+        if (hipno) lph_mod = 0.5 else lph_mod = 0;
+        
     }else{
-        if image_alpha<1 image_alpha+=0.05
+        
+        if lph_mod<1 lph_mod+=0.05
     }
 }
 
-if canwater=true{
-    if (point_in_rectangle(x,y,290,300,1075,427) and __background_get( e__BG.Index, 0 )=poolday_bg)
-    or (collision_rectangle(x-40*water,y-10,x,y+30,charco_obj,false,false) and object_index!=z_zomboni_obj){
-        if water=false{
-            water=true
-        }
-    }else{
-        if water=true{
-            water=false
+// Water gimmicks
+
+if (canwater){
+    water = is_zombie_on_water_tiles(water, image_xscale)
+    
+    if (canwateranim){
+        if (water){
+            if (y_wtr==29){
+                create_dirt(1); 
+                audio_sound_pitch(audio_play_sound(aguazom_snd,1,false),random_range(0.85,1.15))
+            }
+            if (y_wtr<30) y_wtr++;
+        }else{
+            if (y_wtr==29){
+                create_dirt(1);
+                audio_sound_pitch(audio_play_sound(aguazom_snd,1,false),random_range(0.85,1.15))
+            }
+            if (y_wtr > 0) y_wtr--;
         }
     }
 }
 
-if canwateranim==true{
-    if water==true{
-        if y_wtr==29 and canwater{create_dirt(1); audio_sound_pitch(audio_play_sound(aguazom_snd,1,false),random_range(0.85,1.15))}
-        if y_wtr<30 {y_wtr++}
-    }else{
-        if y_wtr==29 and canwater{create_dirt(1); audio_sound_pitch(audio_play_sound(aguazom_snd,1,false),random_range(0.85,1.15))}
-        if y_wtr>0 {y_wtr--}
-    }
-}
+// Colors || Image blend
+image_blend = c_white
+
+if (congelado) image_blend = multiply_colors(image_blend, c_frost);
+    
+if (motivated) image_blend = multiply_colors(image_blend, c_orange);
+
+if (fire) image_blend = multiply_colors(image_blend, make_colour_rgb(255, 153, 0));
+    
+if (hipno) image_blend = multiply_colors(image_blend, make_colour_rgb(198, 107, 198));
+    
+if (gooptime > 0 and canpoison) image_blend = multiply_colors(image_blend, make_colour_rgb(122, 71, 155));
 
 
 //transformar si Vs
-if global.nivelterminado=true 
+if (global.nivelterminado 
 and instance_exists(zombiediana_obj)
 and object_index!=zombiediana_obj
-and global.zombieswin=true{
+and global.zombieswin){
     with(instance_create(x,y-90,solmove_obj)){
         obj=menuzom_obj
         spr=zom_spr
         sprite_index=zom2_spr
         w=64
     }
-    audio_sound_pitch(audio_play_sound(sol_snd,1,false),control_obj.sunpitch)
-    control_obj.sunpitch+=0.25
-    control_obj.zomes+=25
+    if (!audio_is_playing(sol_snd)){
+        audio_sound_pitch(audio_play_sound(sol_snd,1,false),control_obj.sunpitch)
+    }
+    
     zombiedrop(false);
     instance_destroy();
 }
 
-//viento
-if global.gameover=false
-and control_obj.wind==true
-and !check_zombie_eat(tallnut_obj){
-    if object_index==z_balloon_obj{
-        x -= 0.15
-    }else{
-        x -= clamp(0.5-(peso/10),0,10)
+
+if (global.gameover==false){
+    
+    //viento
+    if (canwind){
+        if (control_obj.wind and !check_zombie_eat(tallnut_obj)){
+            
+            pushed = true;
+            
+            if object_index==z_balloon_obj{
+                x -= 0.15
+            }else{
+                x -= clamp(0.5-(peso/10),0,10)
+            }
+            
+            //if object_index=beachballdrop_obj{angle += clamp(0.5-(peso/10),0,10)}
+        }else{
+            pushed = false;
+        }
     }
-    if object_index=beachballdrop_obj{angle += clamp(0.5-(peso/10),0,10)}
+    
 }
 
-//motivación
-if (instance_exists(z_rally_obj) or control_obj.gameplay_modifier[4]) and object_index!=z_rally_obj and object_index!=z_statue_obj{
-    motivated=true
+// Motivation
+if (instance_exists(z_rally_obj) or control_obj.gameplay_modifier[4]){
+    motivated = true;
 }else{
-    motivated=false
+    motivated = false;
 }
 
 //velocidad
-if canspeed=true{
-    if (global.gameover==false or gameover==true) and stop=false{
+speed_factor = (1 - 0.5*congelado + 0.5*motivated + 0.25*electro + 0.75 * fire)
+
+if (stop or (global.gameover and !gameover)){
+    
+    hspeed=0; 
+    image_speed=0
+    
+}else{
+    if (canspeed){
+        
         if comiendo=true{
-            image_speed= imagespeed1 - (imagespeed1*0.5*congelado) + (motivated*0.5*imagespeed1) + (electro*0.25*imagespeed1)
+            image_speed = imagespeed1 * speed_factor
             hspeed=0
         }else{
-            image_speed= imagespeed2 - (imagespeed2*0.5*congelado) + (motivated*0.5*imagespeed2) + (electro*0.25*imagespeed2)
-            hspeed=walkspeed - (walkspeed*0.5*congelado) + (motivated*0.25*walkspeed) + (electro*0.25*walkspeed)
+            image_speed = imagespeed2 * speed_factor
+            hspeed = walkspeed * speed_factor;
+            
+            if (hipno) hspeed *= -1;
         }
+        
     }
 }
 
-//AJO
-if stop==false{
+
+//GARLIC - Switch between rows
+if (!stop){
     if y!=garlic_yy{
-        jumpwater=0
-        comiendo=false
-        
-        if global.gameover=false x+=walkspeed
+        jumpwater=0;
+        comiendo=false;
+        x += walkspeed;
     }
     repeat(2){
         if y<garlic_yy y+=abs(sign(walkspeed));
@@ -175,42 +220,91 @@ if stop==false{
 }
 
 //Se asegura de que no se quede congelado ni quieto
-if timestop>0{timestop--; stop=true}else{timestop=0}
+if timestop>0{
+    timestop--; 
+    stop=true
+}else{
+    timestop=0
+}
+
+// GET BURNED
+if (canfire){
+    
+    if (firetime > 0){
+        
+        if (congelado){
+            timecongelado = 0;
+            frozenstop = 0;
+            firetime = 0;
+        }
+        
+        fire = true;
+        
+        if (firefreq_time < firefreq){
+            firefreq_time++;
+        }else{
+            
+            zombie_sunbean(sunmode, firedmg);
+            vida -= firedmg;
+            firefreq_time = 0;
+            image_alpha = 0.5
+            //audio_play_sound(pea_impact_snd, 1, false);
+            var _fire = audio_play_sound(fire_impact_snd, 1, false)
+            audio_sound_pitch(_fire, random_range(0.8, 1.2));
+            
+            part_particles_create(control_obj.part, random_range(bbox_left, bbox_right), random_range(bbox_bottom, bbox_top), control_obj.p4, 10)
+        }
+        
+        // Particles
+        if (global.videoq > 1) part_particles_create(control_obj.part, random_range(bbox_left, bbox_right), random_range(bbox_bottom, bbox_top), control_obj.p4, 1)
+        
+    }else{
+        
+        fire = false;
+        firefreq_time = 0;
+    }
+    
+}else{
+    firefreq_time = 0;
+    fire = false;
+}
 
 //CONGELARSE
-if canfreeze=true{
-    if timecongelado>0{
+if (canfreeze){
+    // Slow down
+    if (timecongelado > 0){
         timecongelado--; 
         congelado=true
     }
     
-    if frozenstop>0{
+    // Stop in place
+    if (frozenstop > 0){
         frozenstop--
         congelado=true
     }
     
-    if frozenstop<=0 and timecongelado<=0{
+    // Unfreeze
+    if (frozenstop<=0 and timecongelado<=0){
         congelado=false
     }
     
-    if congelado==true{
-        image_blend=c_frost
-    }else{
-        image_blend=c_white
-    }
-    
-    if dropice=true and frozenstop=false{
+    if (dropice=true and frozenstop=false){
         dropice=false
-        repeat(3){with(instance_create(x+random_range(-5,5),y+random_range(-5,5),peaparticle_obj)){sprite_index=choose(snpeaparticle_spr,snpeaparticle2_spr,snpeaparticle3_spr)}}
+        repeat(3){
+            with(instance_create(x+random_range(-5,5),y+random_range(-5,5),peaparticle_obj)){
+                sprite_index=choose(snpeaparticle_spr,snpeaparticle2_spr,snpeaparticle3_spr)
+            }
+        }
     }
 }else{
+    dropice = true;
     frozenstop=0
     timecongelado=0
     congelado=false
 }
 
 //Gooping
-if gooptime>0{
+if (gooptime>0){
     if (canpoison){
         gooptime--
         goopstun--
@@ -223,7 +317,8 @@ if gooptime>0{
             goopdmg=30
             part_particles_create(control_obj.part, x+random_range(-3,3), y-20+random_range(-3,3), control_obj.p5, 3);
             vida-=5;
-            if control_obj.invisible==false image_alpha=0.5;
+            zombie_sunbean(sunmode, 5);
+            image_alpha=0.5;
             audio_play_sound(choose(pea_impact_snd,pea_impact2_snd),1,false)
         }
         
@@ -236,12 +331,6 @@ if gooptime>0{
     gooptime=0
     goopstun=0
     goopdmg = 30
-}
-
-//QUEDARSE QUIETO
-if stop=true or (global.gameover=true and gameover=false){
-    hspeed=0; 
-    image_speed=0
 }
 
 if (goopstun<=0 and timestop<=0 and frozenstop<=0){
@@ -274,64 +363,55 @@ if (!gameover){
         }
     }
     
-    if vida <= 0 or global.nivelterminado=true{
+    if (vida <= 0 or global.nivelterminado){
         
         if (control_obj.gameplay_modifier[11]){
             part_particles_create(control_obj.part, x-random_range(-10,12), y-40, control_obj.p1, 40);
+            
             create_explosion(x,y,1,3,2.6,machineexplosion_obj)
             
-            event_perform(ev_collision, globalexplosions_obj);
-            exit;
+            zombie_explode()
         }
         
-        if (tradie){
+        if (tradie && do_explode == false){
             
-            with(instance_create(x,y,zombieded_obj)){
-                water=other.water
-                image_blend=other.image_blend;
-                sprite_index=other.bodyspr
-                depth=other.depth-10
-            }
-            zombiedrop(money);
-            
-            if (control_obj.gameplay_modifier[1]){
-                with(instance_create_layer(x, y, "Instances", bowlinghead_obj)){
-                    image_blend = other.image_blend;
-                    
-                }
-            }else{
-                drop(x-25, y-92+30*water, zombiehead_spr, headspr, true, image_blend, y, depth-10)
-            }
-            
-            instance_destroy();
+            zombie_dead();
         }
+        
+        instance_destroy();
     }
 }
 
 //SOLTAR EL BRAZO
 
-if vida>30 soltarbrazo=false
+if (vida>hand_hp) soltarbrazo=false
 
-if canhand=true{
-    if (vida<=30 or global.nivelterminado=true) and soltarbrazo==false{
+if (canhand and do_explode == false){
+    if (vida<=hand_hp or global.nivelterminado) and soltarbrazo==false{
         soltarbrazo=true
-        drop(x, y-30+30*water, brazo_spr, handspr, true, image_blend, y, depth-10)
+        drop(x + handx*image_xscale, y + handy + 30*water, brazo_spr, handspr, true, image_blend, y, depth-10, image_xscale)
     }
 }
 
-///REMOVE THE HIPNO THING IN THE RELEASE
-
-if (caneat and y==garlic_yy and !stop and !hipno && !control_obj.gameplay_modifier[2]){
-    if check_zombie_eat(garlicdrone_obj) and eatgarlic=true and water=false{zombie_eat(garlicdrone_obj)}
-    else if check_zombie_eat(pumpkin_obj){zombie_eat(pumpkin_obj)}
-    else if check_zombie_eat(brain_obj){zombie_eat(brain_obj)}
-    else if check_zombie_eat(sunmachine_obj){zombie_eat(sunmachine_obj)}
-    else if check_zombie_eat(gravebuster_obj){zombie_eat(gravebuster_obj)}
-    else if check_zombie_eat(typeplant_obj){zombie_eat(typeplant_obj)}
-    else if check_zombie_eat(nenufar_obj){zombie_eat(nenufar_obj)}
-    ///HIPNOOO
-    //else if check_zombie_eat(eatfather_obj){zombie_eat(eatfather_obj)}
-    else {comiendo=false}
+if (caneat and y==garlic_yy and !stop){
+    
+    if (hipno){
+        if check_zombie_eat(eatfather_obj){zombie_eat(eatfather_obj)}
+        else if check_zombie_eat(zomgrave_obj){zombie_eat(zomgrave_obj)}
+        else {comiendo=false}
+    }else{
+        
+        if (!control_obj.gameplay_modifier[2]){
+            if check_zombie_eat(garlicdrone_obj) and eatgarlic=true and water=false{zombie_eat(garlicdrone_obj)}
+            else if check_zombie_eat(pumpkin_obj){zombie_eat(pumpkin_obj)}
+            else if check_zombie_eat(brain_obj){zombie_eat(brain_obj)}
+            else if check_zombie_eat(typeplant_obj){zombie_eat(typeplant_obj)}
+            else if check_zombie_eat(gravebuster_obj){zombie_eat(gravebuster_obj)}
+            else if check_zombie_eat(nenufar_obj){zombie_eat(nenufar_obj)}
+            else if check_zombie_eat(eatfather_obj){zombie_eat(eatfather_obj)}
+            else {comiendo=false}
+        }
+    }
 }
 
 if (gameover_eat) comiendo = true;
@@ -340,16 +420,15 @@ if vida>maxhp vida=maxhp
 
 electroimg+=electro*0.16
 if electroimg>5 electroimg=0
-
-/*///HIPNO EXPERIMENT
-
-
-if caneat=true and y==garlic_yy and stop==false{
-    if hipno == true{
-        if check_zombie_eat(eatfather_obj){zombie_eat(eatfather_obj)}
-        else {comiendo=false}
+    
+if (hipno){
+    
+    if (x > 1140) instance_destroy();
+        
+    if (hipno_perma == false){
+        hipno_time--
+        if (hipno_time <= 0){
+            remove_hipno();
+        }
     }
 }
-
-/* */
-/*  */

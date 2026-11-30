@@ -1,0 +1,1 @@
+zombie_burn(5);

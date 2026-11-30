@@ -4,9 +4,12 @@ broke=peabroke_spr
 particle=peaparticle_spr
 snd = [pea_impact_snd, pea_impact2_snd];
 
+drop_on_collision = false;
+dmg_nerf = false
 
 //Zombie collision
 dmg_zom = 10;
+dmg_zom_reduced = 5;
 hit_zom = -1;//ds_list_create()
 maxhit_zom = 0;
 
@@ -34,9 +37,12 @@ on_collision = function(){
 
 sunbean = function(_id){
 	
-	var _dmg_m = (dmg_zom / 10)
+	//var _dmg_m = (dmg_zom / 10)
 	
 	with(_id){
+        
+        zombie_sunbean(sunmode, other.dmg_zom);
+        /*
 		var _sun = sunmode * 10 * _dmg_m;
 		var _am = ceil(_sun / 50);
 		
@@ -46,7 +52,7 @@ sunbean = function(_id){
 			_sun -= 50;
 			
 			create_sun(x + 10*i, y - 30, sol_flower_obj, _cost, 0.25 + 0.75 * (_cost / 50));
-		}
+		}*/
 	}
 }
 

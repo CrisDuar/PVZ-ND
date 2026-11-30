@@ -22,7 +22,7 @@ fase=0//Fase en la que está
 fasehp1=2500//Vida necesaria para que entre en dicha fase
 fasehp2=800
 
-if room=levelhard2_6_rm{
+if (get_level_id() == "1_11"){
     fasehp1=3500
     fasehp2=1500
 }
@@ -39,4 +39,9 @@ y=get_closest_row(y)
 with(instance_create_layer(0, 0, "Control", ctrlbarraboss_obj)){
     obj = boss1_obj;
     spr = bosshead1_spr;
+}
+
+zombie_explode = function (){
+    image_alpha=0.5
+    vida -= 500
 }

@@ -15,3 +15,5 @@ with(logros_obj){
     no_fungus = false
 }
 
+checkZombies_t = 0
+checkZombies_tmax = 30

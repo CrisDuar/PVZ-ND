@@ -14,8 +14,8 @@
     "path":"folders/Objects/zombie/zombies gameplay/NIGHT.yy",
   },
   "parentObjectId":{
-    "name":"eatfather_shield_obj",
-    "path":"objects/eatfather_shield_obj/eatfather_shield_obj.yy",
+    "name":"eatfather_obj",
+    "path":"objects/eatfather_obj/eatfather_obj.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

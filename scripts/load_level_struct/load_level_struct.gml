@@ -14,11 +14,11 @@ function init_row_and_tiles(){
     
     switch(control_obj.stage){
         case 0:
-            spawn_tiles(pastoinv_obj,"","","","",2,3)
+            spawn_tiles(pastoinv_obj,,,,,2,3)
         break
         
         case 1:
-            spawn_tiles(pastoinv_obj,"","","","",1,4)
+            spawn_tiles(pastoinv_obj,,,,,1,4)
         break
 		
 		default:
@@ -26,9 +26,9 @@ function init_row_and_tiles(){
         break
         
         case 3:
-            spawn_tiles(pastoinv_obj,"","",0.85,"",0,2,70,0.99)
-            spawn_tiles(pastoinv_obj,"","",0.85,true,0,2,252,0.99)
-            spawn_tiles(pastoinv_obj,"","",0.85,"",0,2,448,0.99)
+            spawn_tiles(pastoinv_obj,,,0.85,,0,2,70,0.99,)
+            spawn_tiles(pastoinv_obj,,,0.85,true,0,2,252,0.99,,2)
+            spawn_tiles(pastoinv_obj,,,0.85,,0,2,448,0.99,,4)
             
             zombispawn_obj.rows_arr = [152, 236, 339, 422, 527, 615];
             zombispawn_obj.ref_list = [152, 236, 339, 422, 527, 615];
@@ -46,6 +46,7 @@ function load_level_struct(_struct, _online = false){
     control_obj.rain = struct_get_default(_struct, "rain", control_obj.rain)
     control_obj.stage = struct_get_default(_struct, "stage", control_obj.stage)
     control_obj.daytime = struct_get_default(_struct, "daytime", control_obj.daytime)
+    control_obj.kamistatues = struct_get_default(_struct, "kamistatues", control_obj.kamistatues)
     
     init_row_and_tiles()
     /*
@@ -236,7 +237,7 @@ function load_level_struct(_struct, _online = false){
 				
 				for (var k = 0; k < array_length(_rows[_data.row]); k++){
 					
-					_z_rows[k] = _struct.rw[_rows[_data.row][k]]
+					_z_rows[k] = rows_arr[_rows[_data.row][k]]
 				}
 				
 				//_z_rows contains the possible rows where the zombie can spawn.
@@ -246,7 +247,7 @@ function load_level_struct(_struct, _online = false){
 				//if (_data.typ != "z_flag_obj" and _data.typ != "z_rally_obj"){
 				if (_data.typ != zombies_id.ZOMBIE_FLAG and _data.typ != zombies_id.ZOMBIE_RALLY){
 					if !ds_map_exists(_zombie_prev, _data.typ){
-					    ds_map_add(_zombie_prev, _zombie, _data.num);
+					    ds_map_add(_zombie_prev, _data.typ, _data.num);
 					
 					}else{
 						_zombie_prev[? _data.typ] += _data.num;
@@ -264,12 +265,17 @@ function load_level_struct(_struct, _online = false){
 	if (_show_zombies){
 		var size = ds_map_size(_zombie_prev);
 		var key = ds_map_find_first(_zombie_prev);
+        
+        
+        show_debug_message("AMOUNT OF ZOMBIES")
+        show_debug_message(string(_z_total));
 	
 		for (var i = 0; i < size; i++;){
-		
-			//show_message("KEY: " + key)
-		
-			zombie_preview(key, clamp(round((_zombie_prev[? key] * 15)/_z_total), 1, 5))
+            
+            var _amount = clamp(round((_zombie_prev[? key] * 15)/_z_total), 1, 5);
+            var _zombie_inst = global.zombies_packets[key].zombie;
+            
+			zombie_preview(_zombie_inst, _amount)
 	   
 			key = ds_map_find_next(_zombie_prev, key);
 		}

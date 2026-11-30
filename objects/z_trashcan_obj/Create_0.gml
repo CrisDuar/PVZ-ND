@@ -1,5 +1,6 @@
 event_inherited();
 
+isdoor=true
 velocidaddeimagen=0.35
 walkspeed=-0.45
 

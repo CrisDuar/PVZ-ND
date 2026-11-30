@@ -9,13 +9,7 @@ if (vida<=100 or global.nivelterminado=true)
 and soltarproteccion=false{
     maxhp = 100
     soltarproteccion=true
-    with(instance_create(x-25,y-92+30*water,popdrop_obj)){
-        audio_play_sound(pophead_snd,1,false);
-        w=other.water
-        image_blend=other.image_blend;
-        point=other.y;
-        sprite_index=zombiebox_spr;
-        depth=other.depth-10
-    }
+    
+    drop(x-25*image_xscale,y-92+30*water, zombiebox_spr, 0, pophead_snd, image_blend, y, depth - 10, image_xscale)
 }
 

@@ -17,7 +17,10 @@ distancia=irandom_range(922,1020)//905-random(64)
 cubrirse=false
 obj=0
 
-if room=iplant_rm or control_obj.multijugador==true{
+if (room=iplant_rm or control_obj.multijugador){
     distancia=trazo_obj.x+30+random(10)
 }
+
+timer = 0;
+timer_max = 30;
 

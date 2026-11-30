@@ -7,7 +7,8 @@ and global.gameover==false{
     if image_index>=8
     and disparando=false{
         audio_sound_pitch(audio_play_sound(fume1_snd, 0.3, false),random_range(0.9,1.1))
-        instance_create(x+32,y-35,fumeatack_obj)
+        
+        piercing_attack(x + 20, y - 35, 385, 10);
         disparando=true
     }
     

@@ -14,6 +14,7 @@ name_esp="Zombi Futbolista"
 name_eng="Zombie All-Star"
 
 if room!=nivel40_rm{
-    alarm[0]=random_range(0.25,1)*room_speed
+    alarm[0]=random_range(0.25,1)*60
 }
 
+explo_nohand_spr = zombiequemado3_spr;

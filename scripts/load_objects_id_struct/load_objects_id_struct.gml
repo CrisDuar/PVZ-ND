@@ -10,7 +10,7 @@ function load_objects_id_struct(_objects){
                 if (column == _xt && row == _yt){
                             
                     _x = x;
-                    _y = y;
+                    _y = y - offset;
                     break;
                 }
             }

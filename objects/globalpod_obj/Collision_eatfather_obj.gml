@@ -1,3 +1,5 @@
+if (other.hipno) exit;
+
 if global.gameover==false{
     if activada=false{
         if other.object_index!=beachballdrop_obj and other.object_index!=z_balloon_obj{

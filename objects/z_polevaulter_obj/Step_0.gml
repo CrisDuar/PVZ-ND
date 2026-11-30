@@ -8,6 +8,8 @@ switch(state){
         caneat=false
         canwater=true
         
+        if (hipno) state = 2;
+        
         if (collision_rectangle(x-30,y-30,x-70,y+10,typeplant_obj,false,false)
         or collision_rectangle(x-30,y-30,x-70,y+10,nenufar_obj,false,false)
         or collision_rectangle(x-30,y-30, x-70,y+10,pumpkin_obj, false, false) and x>382) or (x<=450 and room==izombie_rm){
@@ -37,7 +39,7 @@ switch(state){
             //chocarse con la nuez cascara rabias
             
             if image_index<=15{
-                if collision_rectangle(x-(image_index-8)*16,y-30,x-80,y+10,tallnut_obj,false,false){
+                if (collision_rectangle(x-(image_index-8)*16,y-30,x-80,y+10,tallnut_obj,false,false) and hipno == false){
                     x -= (image_index - 8)*16
                     instance_create(x-20,y-80,destroygrave_obj)
                     audio_play_sound(mazo1_snd,1,false)
@@ -53,12 +55,12 @@ switch(state){
             }
             
             if water==true{
-                if (__background_get( e__BG.Index, 0 )==poolday_bg and !point_in_rectangle(x-160,y,290,300,1075,427)) and !collision_rectangle(x-160,y-10,x-140,y+30,charco_obj,false,false){
+                if (control_obj.stage == 3 and !point_in_rectangle(x-160,y,290,300,1075,427)) and !collision_rectangle(x-160,y-10,x-140,y+30,charco_obj,false,false){
                     canwater=false
                     water=false
                 }
             }else{
-                if (__background_get( e__BG.Index, 0 )==poolday_bg and point_in_rectangle(x-160,y,290,300,1075,427)) or collision_rectangle(x-160,y-10,x-140,y+30,charco_obj,false,false){
+                if (control_obj.stage == 3 and point_in_rectangle(x-160,y,290,300,1075,427)) or collision_rectangle(x-160,y-10,x-140,y+30,charco_obj,false,false){
                     canwater=false
                     water=true
                 }//eatfather_obj
@@ -90,7 +92,7 @@ switch(state){
                 }
             }
             
-            x-=160
+            x-=160 * image_xscale
         }
     break
 
@@ -112,7 +114,7 @@ switch(state){
                 sprite_index=zombiepolewalk2_spr
             }
             else{
-            sprite_index=zombiepoleeat2_spr
+                sprite_index=zombiepoleeat2_spr
             }
         }
     break

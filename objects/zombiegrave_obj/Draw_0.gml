@@ -1,3 +1,5 @@
+if (control_obj.gameplay_modifier[brain_busters.INVISIGHOUL]) exit;
+
 if !surface_exists(surf) surf=surface_create(sprite_width+50,sprite_height-10-(water*30))
 
 

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"zombie_sunbean",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"zombie_sunbean",
+  "parent":{
+    "name":"zombies",
+    "path":"folders/Scripts/zombies.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

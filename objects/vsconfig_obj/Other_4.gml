@@ -300,9 +300,9 @@ if (room==configvs_rm){
         
         trazo_obj.image_yscale=1.05
         with(pastoinv_obj){instance_destroy()}
-        spawn_tiles(pastoinv_obj,"","",0.85,"",0,2,70,0.99)
-        spawn_tiles(pastoinv_obj,"","",0.85,true,0,2,252,0.99)
-        spawn_tiles(pastoinv_obj,"","",0.85,"",0,2,448,0.99)
+        //spawn_tiles(pastoinv_obj,"","",0.85,"",0,2,70,0.99)
+        //spawn_tiles(pastoinv_obj,"","",0.85,true,0,2,252,0.99)
+        //spawn_tiles(pastoinv_obj,"","",0.85,"",0,2,448,0.99)
         
     break
     

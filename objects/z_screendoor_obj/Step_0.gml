@@ -27,7 +27,7 @@ if vida>30{
 if puertavida<=0 or vida<=0 or global.nivelterminado=true{
     if soltarproteccion=false{
         soltarproteccion=true
-        drop(x-40,y-30+30*water,screendoor_spr,0,true,image_blend,y,depth-10)
+        drop(x-40*image_xscale,y-30+30*water,screendoor_spr,0,true,image_blend,y,depth-10, image_xscale)
     }
 }
 

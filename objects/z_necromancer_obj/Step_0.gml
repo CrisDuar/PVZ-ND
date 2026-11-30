@@ -7,7 +7,7 @@ if global.gameover=false{
         }
     }else{
         atackcall=0;
-        if instance_exists(typeplant_obj){
+        if (hipno == false and instance_exists(typeplant_obj)) || (hipno == true and detect_hypno_zombies(false)){
             image_index=0
             state=1
         }
@@ -30,9 +30,21 @@ switch(state){
         if image_index>=11{
             
             if atack=false{
-                if instance_exists(typeplant_obj){
-                    with(instance_create(x-20,y-60,sectatomb_obj)){
-                        obj = instance_nearest(x,y,typeplant_obj)
+                
+                audio_play_sound(spell_snd, 1, false);
+                
+                if (hipno){
+                    if (detect_hypno_zombies(false)){
+                        with(instance_create(x+20,y-60,sectatomb_hipno_obj)){
+                            obj = instance_nth_nearest(x,y,eatfather_obj, 2)
+                            origin = other.id;
+                        }
+                    }
+                }else{
+                    if instance_exists(typeplant_obj){
+                        with(instance_create(x-20,y-60,sectatomb_obj)){
+                            obj = instance_nearest(x,y,typeplant_obj)
+                        }
                     }
                 }
                 atack=true
@@ -57,11 +69,3 @@ switch(state){
         }
     break
 }
-
-//morir
-if vida <= 0 or global.nivelterminado=true{
-    with(instance_create(x,y,zombieded_obj)){sprite_index=sectario1ded_spr; image_blend=other.image_blend; water=other.water}
-    zombiedrop(money)
-    instance_destroy();
-}
-

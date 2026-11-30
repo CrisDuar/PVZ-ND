@@ -19,6 +19,8 @@ if h>0{
         if other.w!=0{
             walkspeed=other.w
         }
+        
+        if (control_obj.gameplay_modifier[brain_busters.INVISIGHOUL]) lph_mod = 0;
     }
     instance_destroy();
 }

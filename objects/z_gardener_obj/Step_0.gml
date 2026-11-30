@@ -2,23 +2,69 @@ event_inherited();
 
 //ataque
 if time>0 and ataque=false and global.gameover=false and x<1115{
-    time-=1+(motivated)
+    time -= 1 + (motivated);
 }
 
-if time<=0 and 
-(collision_rectangle(x-10, y-15, x-100, y+5,typeplant_obj, false, false)
-or collision_rectangle(x-10, y-45, x-100, y+5,pumpkin_obj, false, false)){
-    time=7*60
-    ataque=true
-    image_index=0
+if (time<=0){
+    
+    var _proceed = false;
+    
+    if (hipno){
+        
+        if (collision_zombie_rectangle(x+10, y-15, x+100, y+5)) _proceed = true;
+        
+    }else{
+        
+        if (collision_rectangle(x-10, y-15, x-100, y+5,typeplant_obj, false, false)
+        or collision_rectangle(x-10, y-45, x-100, y+5,pumpkin_obj, false, false)){
+        
+            _proceed = true;
+        }else{
+            
+            // Looks for hypno zombies
+            var _zombies = ds_list_create();
+            collision_rectangle_list(x-10, y-15, x-100, y+5, eatfather_obj, false, false, _zombies, false)
+            
+            for (var i = 0; i < ds_list_size(_zombies); i++){
+                
+                with(_zombies[| i]){ //Checar si alguna planta pasa el filtro para que pueda disparar
+                    
+                    if (hipno and ignore == false){
+                        _proceed = true;
+                        break;
+                    }
+                }
+            }
+            ds_list_destroy(_zombies);
+        }
+    }
+
+    if (_proceed){
+        time=7*60
+        ataque=true
+        image_index=0
+    }else{
+        time=5*60
+    }
 }
 
-if ataque=true{
+
+
+if (ataque){
     hspeed=0
     caneat=false
-    if image_index>=2 and shooted=false{
-        instance_create(x-40,y-55,herbicida_obj)
-        part_particles_create(control_obj.part, x-40, y-55, control_obj.p5, 5);
+    
+    if (image_index >= 2 and shooted=false){
+        
+        var _proj = herbicida_obj;
+            
+        if (hipno) _proj = herbicida_hipno_obj;
+        
+        var _audio = audio_play_sound(atomizer1_snd, 1, false);
+        audio_sound_pitch(_audio, irandom_range(0.8, 1.2))
+        
+        instance_create(x-40*image_xscale,y-55,_proj)
+        part_particles_create(control_obj.part, x-40*image_xscale, y-55, control_obj.p5, 5);
         shooted=true
     }
     
@@ -54,6 +100,6 @@ if vida>140{
 if (vida<=100 and soltarproteccion=false) or (global.nivelterminado==true){
     maxhp = 100
     soltarproteccion=true
-    drop(x-27,y-105+30*water,gorra_spr,0,true,image_blend,y,depth-10)
+    drop(x-27*image_xscale,y-105+30*water,gorra_spr,0,true,image_blend,y,depth-10)
 }
 

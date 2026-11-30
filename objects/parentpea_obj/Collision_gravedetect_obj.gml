@@ -30,6 +30,12 @@ if (_ev == -1){
 	#region Grave collision
 	
 	var _dmg = dmg_zom;
+    
+    if (dmg_nerf){
+        
+        if (other.nerf_damage) _dmg = dmg_zom_reduced;
+    }
+    
 	if (bounce) do_bounce();
 	on_collision();
 	
@@ -57,6 +63,10 @@ if (_ev == -1){
 		if broke != -1{
 		    with(instance_create(x,y+yy,globalbroke_obj)){sprite_index=other.broke}
 		}
+        
+        if (drop_on_collision){
+            drop(x,y,sprite_index,image_index,false,color,y+60,depth)
+        }
 		
 		instance_destroy();
 	}

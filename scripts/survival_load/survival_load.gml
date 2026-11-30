@@ -25,7 +25,9 @@ function survival_load(_file_name) {
     zs_endless_obj.survprogress = struct_get_default(_survival_data, "current_progress", zs_endless_obj.survprogress)
     zs_endless_obj.dificultad = struct_get_default(_survival_data, "difficulty", zs_endless_obj.dificultad)
     zs_endless_obj.zombie_list = struct_get_default(_survival_data, "zombies", zs_endless_obj.zombie_list)
-    control_obj.gameplay_modifier = struct_get_default(_survival_data, "modifiers", control_obj.gameplay_modifier)
+    var _modifiers = struct_get_default(_survival_data, "modifiers", control_obj.gameplay_modifier)
+    
+    array_copy(control_obj.gameplay_modifier, 0, _modifiers, 0, brain_busters._LENGTH);
     
     var _danger_plants = struct_get_default(_survival_data, "danger_plants", [0, 0])
     

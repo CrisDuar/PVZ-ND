@@ -31,9 +31,9 @@ if vida>350{
     }
 }
 
-if (vida<=100 or global.nivelterminado=true) and soltarproteccion=false{
+if (vida<=100 or global.nivelterminado) and soltarproteccion=false{
     soltarproteccion=true
     maxhp = 100
-    drop(x-25,y-102+30*water, futbolhelmet1_spr, 0, true, image_blend, y, depth-10)
+    drop(x-25*image_xscale,y-102+30*water, futbolhelmet1_spr, 0, true, image_blend, y, depth-10)
 }
 
