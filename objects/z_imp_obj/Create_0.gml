@@ -21,3 +21,6 @@ headspr=4
 
 heady = -42
 handy = -15
+
+explo_spr = impquemado_spr;
+explo_nohand_spr = impquemado_spr;

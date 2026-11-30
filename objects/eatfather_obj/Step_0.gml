@@ -373,10 +373,12 @@ if (!gameover){
             zombie_explode()
         }
         
-        if (tradie){
+        if (tradie && do_explode == false){
             
             zombie_dead();
         }
+        
+        instance_destroy();
     }
 }
 

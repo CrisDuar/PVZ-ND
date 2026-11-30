@@ -141,6 +141,9 @@ do_explode = false
 explo_resistant = false
 explo_dmg = 500
 
+explo_spr = zombiequemado_spr;
+explo_nohand_spr = zombiequemado2_spr;
+
 zombie_init = function (){
     // Do something
 }
@@ -153,9 +156,9 @@ zombie_explode = function(){
         exit;
     }
     
-    var _spr = zombiequemado_spr;
+    var _spr = explo_spr;
     
-    if (soltarbrazo) _spr = zombiequemado2_spr
+    if (soltarbrazo) _spr = explo_nohand_spr
     
     with(instance_create(x,y,quemado_obj)){
         sprite_index = _spr;
@@ -188,29 +191,25 @@ zombie_burn = function (_time){
 }
 
 zombie_dead = function (){
-    if (do_explode == false){
         
-        with(instance_create(x,y,zombieded_obj)){
-            water=other.water
-            image_blend=other.image_blend;
-            sprite_index=other.bodyspr
-            depth=other.depth-10
-            image_xscale = other.image_xscale
-            image_alpha = other.lph_mod;
-        }
-        zombiedrop(money);
-        
-        if (control_obj.gameplay_modifier[1] and hipno == false){
-            with(instance_create_layer(x, y, "Instances", bowlinghead_obj)){
-                image_blend = other.image_blend;
-                
-            }
-        }else{
-            drop(x + headx*image_xscale, y + heady + 30*water, zombiehead_spr, headspr, true, image_blend, y, depth-10, image_xscale)
-        }
+    with(instance_create(x,y,zombieded_obj)){
+        water=other.water
+        image_blend=other.image_blend;
+        sprite_index=other.bodyspr
+        depth=other.depth-10
+        image_xscale = other.image_xscale
+        image_alpha = other.lph_mod;
     }
+    zombiedrop(money);
     
-    instance_destroy();
+    if (control_obj.gameplay_modifier[1] and hipno == false){
+        with(instance_create_layer(x, y, "Instances", bowlinghead_obj)){
+            image_blend = other.image_blend;
+            
+        }
+    }else{
+        drop(x + headx*image_xscale, y + heady + 30*water, zombiehead_spr, headspr, true, image_blend, y, depth-10, image_xscale)
+    }
 }
 
 zombie_pierce_dmg = function (_dmg){

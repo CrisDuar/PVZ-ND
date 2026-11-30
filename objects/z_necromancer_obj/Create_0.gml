@@ -27,5 +27,4 @@ zombie_dead = function (){
     }
     
     zombiedrop(money)
-    instance_destroy();
 }

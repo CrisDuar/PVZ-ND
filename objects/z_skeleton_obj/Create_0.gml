@@ -50,22 +50,19 @@ zombie_explode = function(){
 
 zombie_dead = function (){
     
-    if (do_explode == false){
+
         
-        instance_create_depth(x,y-60, depth - 10,destroygrave_obj)
-        with(instance_create_depth(x,y-60, depth - 9,luzcafe_obj)){sprite_index=skeletonpolvo_spr}
-        
-        audio_play_sound(skeleton3_snd,1,false)
+    instance_create_depth(x,y-60, depth - 10,destroygrave_obj)
+    with(instance_create_depth(x,y-60, depth - 9,luzcafe_obj)){sprite_index=skeletonpolvo_spr}
     
-        repeat(2){drop(x+random_range(-30,10),y+random_range(-20,5), skeletonparts_spr, 1, false, image_blend, y, depth-10)}
-        drop(x+random_range(-30,5),y+random_range(-20,5), skeletonparts_spr, 0, false, image_blend, y, depth-10, image_xscale)
-        drop(x+random_range(-30,10),y+random_range(-20,5), skeletonparts_spr, 2, false, image_blend, y, depth-10)
-        drop(x+random_range(-10,20),y+random_range(-20,5), skeletonparts_spr, 3, false, image_blend, y, depth-10)
-        
-        zombiedrop(money)
-    }
+    audio_play_sound(skeleton3_snd,1,false)
+
+    repeat(2){drop(x+random_range(-30,10),y+random_range(-20,5), skeletonparts_spr, 1, false, image_blend, y, depth-10)}
+    drop(x+random_range(-30,5),y+random_range(-20,5), skeletonparts_spr, 0, false, image_blend, y, depth-10, image_xscale)
+    drop(x+random_range(-30,10),y+random_range(-20,5), skeletonparts_spr, 2, false, image_blend, y, depth-10)
+    drop(x+random_range(-10,20),y+random_range(-20,5), skeletonparts_spr, 3, false, image_blend, y, depth-10)
+    
+    zombiedrop(money)
     
     if (sans) logros_obj.sans = true;
-    
-    instance_destroy();
 }
