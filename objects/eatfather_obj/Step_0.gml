@@ -212,10 +212,16 @@ if (!stop){
         jumpwater=0;
         comiendo=false;
         x += walkspeed;
-    }
-    repeat(2){
-        if y<garlic_yy y+=abs(sign(walkspeed));
-        if y>garlic_yy y-=abs(sign(walkspeed));
+        
+        repeat(2){
+            if y<garlic_yy y+=abs(sign(walkspeed));
+            if y>garlic_yy y-=abs(sign(walkspeed));
+        }
+        
+        garlic_switch = true;
+    }else{
+        
+        garlic_switch = false;
     }
 }
 

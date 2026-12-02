@@ -1,1 +1,1 @@
-zombie_burn(5);
+//zombie_burn(5);

@@ -48,6 +48,7 @@ money=true
 bite=false
 
 garlic_yy=get_closest_row(y)
+garlic_switch = false;
 lph_mod = 1
 
 gameover=false
