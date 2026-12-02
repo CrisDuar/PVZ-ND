@@ -1,42 +1,44 @@
+function find_pos(_xt, _yt){
+    if (instance_exists(pastoinv_obj)){
+                
+        var _x = 0
+        var _y = 0;
+                
+        with(pastoinv_obj){
+            if (column == _xt && row == _yt){
+                        
+                _x = x;
+                _y = y - offset;
+                break;
+            }
+        }
+        show_debug_message("FOUND POS AT " + string(_x) + ", " + string(_y))
+        return [_x, _y];
+    }
+    
+    return [0, 0];
+}
+
+function create_object(_xt, _yt, _x_offset, _y_offset, _object_inst, _tile_mode){
+    
+    var _pos = find_pos(_xt, _yt);
+    var _xx = _pos[0];
+    var _yy = _pos[1];
+    
+    if (_tile_mode == 1){
+        
+        _xx = _xt;
+        _yy = zombispawn_obj.rows_arr[_yt];
+    }
+    
+    show_debug_message($"CREATING {_object_inst} AT ({_xx + _x_offset}, {_yy + _y_offset})") 
+    
+    return instance_create_layer(_xx + _x_offset, _yy + _y_offset, "Instances", _object_inst);
+}
+
 function load_objects_id_struct(_objects){
     
-    function find_pos(_xt, _yt){
-        if (instance_exists(pastoinv_obj)){
-                    
-            var _x = 0
-            var _y = 0;
-                    
-            with(pastoinv_obj){
-                if (column == _xt && row == _yt){
-                            
-                    _x = x;
-                    _y = y - offset;
-                    break;
-                }
-            }
-            //show_debug_message("FOUND POS AT " + string(_x) + ", " + string(_y))
-            return [_x, _y];
-        }
-        
-        return [0, 0];
-    }
     
-    function create_object(_xt, _yt, _x_offset, _y_offset, _object_inst, _tile_mode){
-        
-        var _pos = find_pos(_xt, _yt);
-        var _xx = _pos[0];
-        var _yy = _pos[1];
-        
-        if (_tile_mode == 1){
-            
-            _xx = _xt;
-            _yy = zombispawn_obj.rows_arr[_yt];
-        }
-        
-        show_debug_message("CREATING " + string(_object_inst) + " AT ", string(_xx + _x_offset) + ", " + string(_yy + _y_offset)) 
-        
-        return instance_create_layer(_xx + _x_offset, _yy + _y_offset, "Instances", _object_inst);
-    }
     
 	/*
 		_struct = {

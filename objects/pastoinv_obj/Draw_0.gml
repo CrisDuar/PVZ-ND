@@ -18,3 +18,5 @@ if (canplant){
     
     if (control_obj.pala and hover == 1) draw_tile_selection()
 }
+
+//draw_text(x, y, $"({column}, {row})")

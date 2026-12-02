@@ -1,4 +1,7 @@
 event_inherited();
+
+init = false;
+
 /*
 //ZOMBIES
 lst_data=ds_list_create()

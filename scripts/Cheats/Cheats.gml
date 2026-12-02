@@ -30,7 +30,7 @@ function setVasebreaker(_progress = 0){
 function toggleGravespawners(){
     if instance_exists(spawngraves_par_obj){
         with(spawngraves_par_obj){
-            sprite_index = object_get_sprite(types[type]);
+            sprite_index = object_get_sprite(control_obj.gravesTypes[type].grave);
             visible=!visible
         }
     }
