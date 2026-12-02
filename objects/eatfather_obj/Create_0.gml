@@ -154,6 +154,7 @@ zombie_explode = function(){
     if (explo_resistant and vida - explo_dmg > 0){
         
         vida -= explo_dmg;
+        zombie_sunbean(sunmode, explo_dmg)
         exit;
     }
     
