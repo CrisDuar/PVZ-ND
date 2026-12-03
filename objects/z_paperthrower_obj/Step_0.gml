@@ -106,15 +106,16 @@ if x<distancia and comiendo=false and global.gameover=false{
         
         if (image_index>=10 and image_index<=12){
             
-            var _proj = papel_obj;
-            
-            if (hipno) _proj = papel_hipno_obj;
-            
             if (!shooted){
                 shooted=true;
-                with(instance_create_depth(x-65*image_xscale,y-55, depth - 1, _proj)){
+                with(instance_create_depth(x-65*image_xscale,y-55, depth - 1, papel_obj)){
                 
                     color = other.image_blend;
+                    
+                    if (other.hipno){
+                        team = 0;
+                        direction = 0;
+                    }
                 } 
             }
             

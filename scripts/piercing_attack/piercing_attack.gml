@@ -1,8 +1,8 @@
-function piercing_attack(_x, _y, _dist, _dmg){
+function piercing_attack(_x, _y, _dist, _dmg, _target = parentattack_obj){
     
     
     var _enemies = ds_list_create();
-    var _amount = collision_line_list(_x, _y, _x + _dist, _y, parentattack_obj, false, true, _enemies, false)
+    var _amount = collision_line_list(_x, _y, _x + _dist, _y, _target, false, true, _enemies, false)
     
     for (var i = 0; i < _amount; i++){
         

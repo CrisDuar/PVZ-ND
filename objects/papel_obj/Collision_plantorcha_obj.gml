@@ -3,6 +3,6 @@ if (other.onfire){
     audio_play_sound(fireimpact_snd,1,false)
     instance_destroy();
 }else{
-    event_perform(ev_collision,typeplant_obj)
+    event_perform(ev_collision,typeplant2_obj)
 }
 

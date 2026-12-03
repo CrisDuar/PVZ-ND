@@ -1,11 +1,7 @@
 {
   "$GMObject":"",
   "%Name":"pea_obj",
-  "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":{"name":"globalexplosions_obj","path":"objects/globalexplosions_obj/globalexplosions_obj.yy",},"eventNum":0,"eventType":4,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":{"name":"plantorcha_obj","path":"objects/plantorcha_obj/plantorcha_obj.yy",},"eventNum":0,"eventType":4,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":{"name":"freeze_obj","path":"objects/freeze_obj/freeze_obj.yy",},"eventNum":0,"eventType":4,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-  ],
+  "eventList":[],
   "managed":true,
   "name":"pea_obj",
   "overriddenProperties":[],
@@ -14,8 +10,8 @@
     "path":"folders/Objects/Proyectiles/Proyectiles plantas.yy",
   },
   "parentObjectId":{
-    "name":"parentpea_obj",
-    "path":"objects/parentpea_obj/parentpea_obj.yy",
+    "name":"pea_template_obj",
+    "path":"objects/pea_template_obj/pea_template_obj.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

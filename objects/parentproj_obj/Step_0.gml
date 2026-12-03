@@ -1,53 +1,50 @@
 if (global.gameover){
-    //hspd=0
-    //vspd=0
+    
     spd=0
+}else{
+    
+    if (rule_speed){
+
+        if spd > spd_max{spd -= frct}
+        if spd < spd_min{spd += acc}
+    }
 }
 
-if rule_xlimit=true{
-    if x>xstart+xx_lim-10 or x<xstart-xx_lim-10{
-        image_alpha-=0.1
-    }
+if (rule_dist_limit){
     
-    if x>xstart+xx_lim or x<xstart-xx_lim{
+    if (point_distance(xstart, ystart, x, y) > dist){
+        
         instance_destroy();
     }
 }
 
-if rule_ylimit=true{
-    if y>ystart+yy_lim-10 or y<ystart-yy_lim-10{
-        image_alpha-=0.1
-    }
+if (rule_outside == false){
     
-    if y>ystart+yy_lim or y<ystart-yy_lim{
-        instance_destroy();
-    }
-}
-
-if rule_outside==false{
-    if ((x+sprite_width-sprite_xoffset)<(__view_get( e__VW.XView, 0 ))
-    || (x-sprite_xoffset)>(__view_get( e__VW.XView, 0 )+__view_get( e__VW.WView, 0 ))
-    || (y+sprite_height-sprite_yoffset)<(__view_get( e__VW.YView, 0 ))
-    || (y-sprite_yoffset)>(__view_get( e__VW.YView, 0 )+__view_get( e__VW.HView, 0 ))){
+    if (!bbox_right || !bbox_bottom || bbox_left>=room_width || bbox_top>=room_height)
+    
+    if (bbox_right < 0 
+        or bbox_left > room_width 
+        or bbox_bottom < 0 
+        or bbox_top > room_height
+    ){
+        
         instance_destroy();
     }
 }
 
 if image_alpha<1{image_alpha+=0.05}
 
-if rule_speed==true and global.gameover==false{
-    /*if hspd > hspd_max{hspd -= 0.5}
-    if hspd < hspd_min{hspd += 0.5}
-    
-    if vspd > vspd_max{vspd -= 0.5}
-    if vspd < vspd_min{vspd += 0.5}
-    */
-    if spd > spd_max{spd -= frct}
-    if spd < spd_min{spd += acc}
-    
+if (bounce){
+	if (bounce_t > 0) bounce_t--;
+	
+	if (y < control_obj.lim_top || y > control_obj.lim_bottom)
+	|| ((x < control_obj.lim_left || x > control_obj.lim_right) && bounce_mode != 0){
+		do_bounce();	
+	}
 }
 
-//x+=hspd
-//y+=vspd
 speed = spd;
 
+if (trail_haspar){
+    part_particles_create(trail_partsys, x, y, trail_part, trail_am);
+}

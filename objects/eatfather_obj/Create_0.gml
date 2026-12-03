@@ -128,6 +128,9 @@ pushed = false;
 
 isdoor=false
 
+// Destroys piercing projectiles
+blocks_pierce = false;
+
 xmod = 1
 dpth = 10;
 

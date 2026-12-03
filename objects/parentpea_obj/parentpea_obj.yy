@@ -17,8 +17,8 @@
     "path":"folders/Objects/Proyectiles.yy",
   },
   "parentObjectId":{
-    "name":"parentproj_obj",
-    "path":"objects/parentproj_obj/parentproj_obj.yy",
+    "name":"pea_template_obj",
+    "path":"objects/pea_template_obj/pea_template_obj.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

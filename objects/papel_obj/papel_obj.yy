@@ -2,8 +2,8 @@
   "$GMObject":"",
   "%Name":"papel_obj",
   "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":{"name":"globalexplosions_obj","path":"objects/globalexplosions_obj/globalexplosions_obj.yy",},"eventNum":0,"eventType":4,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":{"name":"plantorcha_obj","path":"objects/plantorcha_obj/plantorcha_obj.yy",},"eventNum":0,"eventType":4,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"papel_obj",
@@ -13,8 +13,8 @@
     "path":"folders/Objects/Proyectiles/proyectil zombies.yy",
   },
   "parentObjectId":{
-    "name":"parentzomproj_obj",
-    "path":"objects/parentzomproj_obj/parentzomproj_obj.yy",
+    "name":"parentproj_obj",
+    "path":"objects/parentproj_obj/parentproj_obj.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
