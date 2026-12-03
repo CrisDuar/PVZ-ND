@@ -143,12 +143,14 @@ function create_level(_lst_zombies, _difficulty) {
     
     for (var i = 0; i < array_length(_lst_zombies); i++;){
         
-        show_debug_message("CREATING: " + string(global.zombies_packets[_lst_zombies[i]].zombie));
+        show_debug_message($"CREATING: {_lst_zombies[i]}");
         var _amount = 0;
         
         if (ds_map_exists(_zombie_prev, _lst_zombies[i])) _amount = clamp(round((_zombie_prev[? _lst_zombies[i]] * 15)/_z_total), 1, 5)
         
-        if (_amount > 0) zombie_preview(global.zombies_packets[_lst_zombies[i]].zombie, _amount)
+        show_debug_message($"   AMOUNT: {_amount}");
+        
+        if (_amount > 0) zombie_preview(real(_lst_zombies[i]), _amount)
     }
     
     ds_map_destroy(_picked_zombies);

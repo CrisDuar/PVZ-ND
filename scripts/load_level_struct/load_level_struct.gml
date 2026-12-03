@@ -275,7 +275,7 @@ function load_level_struct(_struct, _online = false){
             var _amount = clamp(round((_zombie_prev[? key] * 15)/_z_total), 1, 5);
             var _zombie_inst = global.zombies_packets[key].zombie;
             
-			zombie_preview(_zombie_inst, _amount)
+			zombie_preview(key, _amount)
 	   
 			key = ds_map_find_next(_zombie_prev, key);
 		}

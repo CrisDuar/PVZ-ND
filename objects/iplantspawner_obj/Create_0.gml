@@ -1,4 +1,7 @@
 event_inherited();
+
+init = false;
+
 /*
 //ZOMBIES
 lst_data=ds_list_create()
@@ -45,10 +48,29 @@ ds_list_add(lst_data
 )
 */
 
+// TODO: Add pool and fog cases
+
+var _trick1, _trick2, _armor, _zombies
+
 b = array(f1,f2,f3,f4,f5)
 
 switch(global.battle_map){
     default:
+        
+        _trick1 = choose(zombies_id.ZOMBIE_NEWSPAPER, zombies_id.ZOMBIE_POLEVAULTER);
+        _trick2 = choose(zombies_id.ZOMBIE_STATUE, zombies_id.ZOMBIE_GARDENER);
+        _armor = choose(zombies_id.ZOMBIE_SCREENDOOR, zombies_id.ZOMBIE_BUCKETHEAD);
+        
+        _zombies = [
+            zombies_id.ZOMBIE,
+            zombies_id.ZOMBIE_HEADBOX,
+            zombies_id.ZOMBIE_CONEHEAD,
+            zombies_id.ZOMBIE_BUCKETHEAD,
+            _trick1,
+            _trick2,
+            _armor
+        ]
+        /*
         //niveles de día
         basic1=z_zombie_obj
         basic2=z_zombie_obj
@@ -68,10 +90,30 @@ switch(global.battle_map){
             
             armor1=z_conehead_obj
             armor2=z_buckethead_obj
-        }
+        }*/
     break
 
     case 2://niveles de noche
+        
+        _trick1 = choose(zombies_id.ZOMBIE_NEWSPAPER, zombies_id.ZOMBIE_POLEVAULTER, zombies_id.ZOMBIE_TORCH);
+        _trick2 = choose(zombies_id.ZOMBIE_STATUE, zombies_id.ZOMBIE_GARDENER, zombies_id.ZOMBIE_SKELETON);
+        _armor = choose(zombies_id.ZOMBIE_SCREENDOOR, zombies_id.ZOMBIE_BUCKETHEAD);
+        
+        if global.battle_diff==2{
+            _trick2=choose(zombies_id.ZOMBIE_SKELETON, zombies_id.ZOMBIE_NECROMANCER, zombies_id.ZOMBIE_ALLSTAR);
+        }
+        
+        _zombies = [
+            zombies_id.ZOMBIE_IMP,
+            zombies_id.ZOMBIE,
+            zombies_id.ZOMBIE_HEADBOX,
+            zombies_id.ZOMBIE_CONEHEAD,
+            zombies_id.ZOMBIE_BUCKETHEAD,
+            _trick1,
+            _trick2,
+            _armor
+        ]
+        /*
         //zombi básico
         basic1=z_zombie_obj
         basic2=z_zombie_obj
@@ -92,7 +134,7 @@ switch(global.battle_map){
             armor1=z_conehead_obj
             armor2=z_buckethead_obj
             trick2=choose(z_necromancer_obj,z_allstar_oj)
-        }
+        }*/
     break
     
     case 3://niveles de la piscina
@@ -186,7 +228,7 @@ switch(global.battle_map){
 //ds_list_add(lst_trick, get_zombie_data(trick1), get_zombie_data(trick2))
 
 //Crear zombis
-zombie_preview(basic1,1+global.battle_diff)
+/*zombie_preview(basic1,1+global.battle_diff)
 zombie_preview(basic2,1+global.battle_diff)
 
 zombie_preview(armor1,1+global.battle_diff)
@@ -197,7 +239,7 @@ zombie_preview(trick2,1+global.battle_diff)
 //-------------------------------------
 
 //var lvl_diff;
-
+/*
 flag = z_flag_obj
 
 if global.battle_diff==2{
@@ -220,8 +262,8 @@ switch(global.battle_diff){
         pt=10//Grace time
         //lvl_diff = 8
     break
-}
-fn=12
+}*/
+//fn=12
 infinite=true//Is an infinite level?
 progressbar=false//show progress bar?
 lvl_es="Batallas (Plantas)"
@@ -232,6 +274,8 @@ plantroom = morewaysplay_rm;
 
 lvl_type = 3;
 lvl_id = 1;
+
+create_level(_zombies, global.battle_diff * 2)
 
 /*
 	type
@@ -246,7 +290,7 @@ lvl_id = 1;
 */
 
 //create_level(pt, 12, 0, false, generate_zombies(), a, lvl_diff)
-
+/*
 wf=array_create(fn)
 
 wf[fn-1]=1
@@ -290,6 +334,6 @@ f[11,2] = array(armor1,a,2+global.battle_diff)
 f[11,3] = array(armor2,a,1+global.battle_diff)
 f[11,4] = array(trick1,a,2+global.battle_diff)
 f[11,5] = array(trick2,a,1+global.battle_diff)
-
+*/
 /* */
 /*  */

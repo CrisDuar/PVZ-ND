@@ -48,6 +48,7 @@ money=true
 bite=false
 
 garlic_yy=get_closest_row(y)
+garlic_switch = false;
 lph_mod = 1
 
 gameover=false
@@ -153,6 +154,7 @@ zombie_explode = function(){
     if (explo_resistant and vida - explo_dmg > 0){
         
         vida -= explo_dmg;
+        zombie_sunbean(sunmode, explo_dmg)
         exit;
     }
     

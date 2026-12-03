@@ -582,7 +582,7 @@ function initialize_packets(){
 		{ //Basic
 			packet_sprite: basiczombie1_spr,
 			
-			sprite: zombie1_spr,
+			sprite: zombiequieto2_spr,
 			zombie: z_zombie_obj,
 			cost: 25,
 			timer: 8,
@@ -593,7 +593,7 @@ function initialize_packets(){
 		{ //Flag
 			packet_sprite: flagslot1_spr,
 			
-			sprite: abanderado_spr,
+			sprite: abanderadoeat_spr,
 			zombie: z_flag_obj,
 			cost: 300,
 			timer: 90,
@@ -611,7 +611,7 @@ function initialize_packets(){
 		{ //paper thrower
 			packet_sprite: papshoslot1_spr,
 			
-			sprite: papsho1_spr,
+			sprite: papshoquiet_spr,
 			zombie: z_paperthrower_obj,
 			cost: 75,
 			timer: 30,
@@ -640,7 +640,7 @@ function initialize_packets(){
 		{ //screendoor
 			packet_sprite: doorslot1_spr,
 			
-			sprite: zombiedoor1_spr,
+			sprite: doorquieto1_spr,
 			zombie: z_screendoor_obj,
 			cost: 100,
 			timer: 30,
@@ -685,7 +685,7 @@ function initialize_packets(){
 		{ //imp
 			packet_sprite: impslot1_spr,
 			
-			sprite: imp1_spr,
+			sprite: imp_spr,
 			zombie: z_imp_obj,
 			cost: 25,
 			timer: 10,
