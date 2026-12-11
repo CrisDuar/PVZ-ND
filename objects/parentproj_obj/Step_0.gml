@@ -12,10 +12,16 @@ if (global.gameover){
 
 if (rule_dist_limit){
     
-    if (point_distance(xstart, ystart, x, y) > dist){
+    if (point_distance(init_x, init_y, x, y) > dist){
         
+        show_debug_message($"{point_distance(init_x, init_y, x, y)}")
         instance_destroy();
     }
+}
+
+if (rule_point_dir){
+    
+    _angle = direction;
 }
 
 if (rule_outside == false){
@@ -46,5 +52,13 @@ if (bounce){
 speed = spd;
 
 if (trail_haspar){
-    part_particles_create(trail_partsys, x, y, trail_part, trail_am);
+    
+    if (trail_t < trail_freq){
+        
+        trail_t++;
+    }else{
+        
+        part_particles_create(trail_partsys, x, y, trail_part, trail_am);
+        trail_t = 0;
+    }
 }

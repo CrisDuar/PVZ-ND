@@ -13,6 +13,8 @@ trail_haspar = false;
 trail_partsys = control_obj.part;
 trail_part = control_obj.p20;
 trail_am = 1;
+trail_freq = 1;
+trail_t = 0;
 
 col_haspar = false;
 col_partsys = control_obj.part;
@@ -41,11 +43,14 @@ direction = 0;
 
 // Ruleset
 
+rule_point_dir = false; // The sprite has the same angle as the direction?
 rule_outside=false      // Can it go outside the room bounds?
 rule_speed=true         // Applies the common speed?
 tw_obj=noone            // Torchwood ID
 rule_dist_limit = false // Self destroys after travel a certain distance
 dist = 0;               // Distance limit
+init_x = x;
+init_y = y;
 
 // Damage
 dmg = 10;
