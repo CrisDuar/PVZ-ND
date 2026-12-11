@@ -4,6 +4,8 @@ broke=peabroke_spr
 particles = [peaparticle_spr]
 
 snd = [pea_impact_snd, pea_impact2_snd];
+snd_pitch_low = 0.8;
+snd_pitch_high = 1.2;
 
 drop_on_collision = false;
 
@@ -124,7 +126,8 @@ collide = function (_num){
 		}
 	}
     
-	audio_play_sound(snd[irandom_range(0, array_length(snd) - 1)], 1, false)
+	var _snd = audio_play_sound(snd[irandom_range(0, array_length(snd) - 1)], 1, false)
+    audio_sound_pitch(_snd, random_range(snd_pitch_low, snd_pitch_high));
     
     // Bounce
     if (bounce) do_bounce();
