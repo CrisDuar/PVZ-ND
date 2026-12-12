@@ -19,6 +19,13 @@ if (rule_dist_limit){
     }
 }
 
+if (rule_homing && homing_target){
+    
+    var _target_pos = point_direction(x, y, homing_target.x, homing_target.y - 20);
+    
+    direction -= sin(degtorad(direction - _target_pos))* spd * 1.5;
+}
+
 if (rule_point_dir){
     
     _angle = direction;

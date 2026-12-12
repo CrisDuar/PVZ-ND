@@ -11,7 +11,6 @@ puertavida=0
 
 maxhp_door=0
 maxhp = 100
-
 hand_hp = 30;
 
 name_esp="Zombi"
@@ -120,6 +119,7 @@ canfreeze=true
 canwater=true
 canwateranim=true
 canhipno = true;
+canfly = false;
 
 // Can be pushed by the wind?
 canwind = true;

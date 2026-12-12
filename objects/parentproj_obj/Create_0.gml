@@ -53,6 +53,9 @@ rule_dist_limit = false // Self destroys after travel a certain distance
 dist = 0;               // Distance limit
 init_x = x;
 init_y = y;
+rule_homing = false;    // Is a homing projectile?
+homing_target = undefined;
+rule_ground = false;    // It is a ground projectile?
 
 // Damage
 dmg = 10;

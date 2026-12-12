@@ -19,3 +19,5 @@ canhand=false
 
 morpho_a = false
 
+canfly = true;
+
