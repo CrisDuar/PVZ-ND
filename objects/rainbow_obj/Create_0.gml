@@ -1,7 +1,8 @@
 event_inherited();
 
-hspd=15
-hspd_max=15
+spr = rainbow_spr;
+spd=15
+spd_max=15
 broke=-1
-particle=-1
+particles=[];
 
