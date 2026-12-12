@@ -69,3 +69,12 @@ if (trail_haspar){
         trail_t = 0;
     }
 }
+
+if (rule_ground){
+    //Pool
+    if (control_obj.stage == 3 
+    && collision_rectangle(305,334,1055,403,self,false,false)
+    && distance_to_object(nenufar_obj)>20){
+    	get_sunk();	
+    }
+}

@@ -8,6 +8,8 @@ if (team == 0){
 }
 
 if (other.ignore) exit;
+    
+if (other.canfly && rule_ground) exit;
 
 if (bounce && bounce_t > 0) exit;
     

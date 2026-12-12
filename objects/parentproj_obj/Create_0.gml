@@ -166,3 +166,7 @@ team = 0;
 
 mask_index = msk
 
+get_sunk = function(){
+	create_dirt(true)
+	instance_destroy()	
+}
