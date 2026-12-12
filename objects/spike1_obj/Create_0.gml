@@ -1,6 +1,6 @@
 event_inherited();
 spr = spike_spr
-mask = spike_spr
+msk = spike_spr
 
 rule_outside=true
 rule_homing = true; 
