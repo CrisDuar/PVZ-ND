@@ -2,17 +2,39 @@ event_inherited();
 
 broke=sporebroke_spr
 spr = goop_spr
-particle=-1
+particles = []
 
-part=part_system_create()
-part_system_depth(part, -y-117);
-p1=part_type_create()
+trail_haspar = true;
+trail_am = 3;
+trail_part = control_obj.p5;
+trail_freq = 5;
 
-part_type_sprite(p1,poisonpart_spr,0,0,1);
-part_type_size(p1,0.5,1.5,-0.005,0);
-part_type_color2(p1,c_fuchsia,c_dkgray);
-part_type_alpha3(p1,1,1,0);
-part_type_direction(p1,85,125,0,1);
-part_type_speed(p1,0.25,1.5,0,0);
-part_type_life(p1,2,8);
+dmg = 0;
 
+plant_apply_effect = function (_id){
+    
+    var _goop_time = 600;
+    
+    with(_id){
+        if (canpoison){
+            if (poison<=0) audio_sound_pitch(audio_play_sound(poison1_snd,1,false),random_range(1,1.4));
+            if (wall) poison = _goop_time*2 else poison = _goop_time;
+            image_alpha=0.5
+            
+            // TODO: ADD PLANT STUN
+        }
+    }
+}
+
+//Effect (freezing, poisoning, etc)
+zombie_apply_effect = function(_id){
+    
+    var _goop_time = 5;
+    var _stun_time = 4
+    
+    with(_id){
+        if (gooptime<60*_goop_time) gooptime=60*_goop_time;
+            
+        if (goopstun<60*_stun_time) goopstun=60*_stun_time;
+    }
+}
