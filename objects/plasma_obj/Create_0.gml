@@ -9,15 +9,15 @@ spd=0
 spd_max = 10;
 spd_min = 10;
 acc = 0.25;
-dmg_zom = 100;
+
+dmg = 100;
 
 image_alpha=0
 angle=0
-
 
 _xscale=1.2
 _yscale=1.2
 
 on_collision = function(){
-	instance_create_layer(x,y,"Instances",plasmaexp_obj);
+	instance_create_depth(x,y, depth,plasmaexp_obj);
 }

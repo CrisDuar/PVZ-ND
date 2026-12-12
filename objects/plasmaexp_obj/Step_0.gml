@@ -1,9 +1,9 @@
-depth=-y-100
-angle+=5
+// Inherit the parent event
+event_inherited();
 
-if image_alpha<=0 and desapareciendo=true{
-instance_destroy();
-}
+_angle += 5;
+_xscale = scl;
+_yscale = scl;
 
 if scl<1.5{
     scl+=0.1
@@ -11,10 +11,13 @@ if scl<1.5{
     desapareciendo=true
 }
 
-if desapareciendo=true{
+if (desapareciendo){
     scl-=(num/2)
     image_alpha-=num
     
     if num<0.2 num+=0.01
+        
+    if (image_alpha <= 0){
+        instance_destroy();
+    }
 }
-
