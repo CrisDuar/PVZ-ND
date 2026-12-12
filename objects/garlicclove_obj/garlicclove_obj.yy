@@ -13,8 +13,8 @@
     "path":"folders/Objects/Proyectiles/Proyectiles plantas.yy",
   },
   "parentObjectId":{
-    "name":"parentpea_obj",
-    "path":"objects/parentpea_obj/parentpea_obj.yy",
+    "name":"parentproj_obj",
+    "path":"objects/parentproj_obj/parentproj_obj.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,
