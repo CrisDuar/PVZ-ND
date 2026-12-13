@@ -13,24 +13,6 @@ maxhit = 1;
 
 update_maxhit = false;
 
-zombie_apply_effect = function(_id) {
-    if (type == 0){
-        
-        var _stun_zom = 0.25;
-        var _froze_zom = 8;
-        
-        with(_id){
-            
-            if (frozenstop<60*_stun_zom) frozenstop=60*_stun_zom;
-                
-            if (timecongelado<60*_froze_zom) timecongelado=60*_froze_zom;
-                
-            if (!congelado and canfreeze) audio_play_sound(zombifrost_snd,1,false)
-        }
-    }
-}
-
-plant_apply_effect = function(_id) {
-    
-    // TODO: Freeze plants
-}
+pea_stun = 0.25;
+pea_froze = 8;
+pea_burn = 2;

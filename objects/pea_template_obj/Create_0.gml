@@ -13,6 +13,10 @@ pea_basedmg = [12, 10, 15];
 pea_sprites = [icepea_spr, pea_spr, fireball_spr];
 pea_dist = 50;
 
+pea_stun = 0;
+pea_froze = 8;
+pea_burn = 0;
+
 on_collision = function(){
     
     var _dist = pea_dist;
@@ -29,12 +33,25 @@ on_collision = function(){
 zombie_apply_effect = function(_id) {
     if (type == 0){
         
-        var _stun_zom = 0.25;
-        var _froze_zom = 8;
+        var _stun_zom = pea_stun * 60;
+        var _froze_zom = pea_froze * 60;
         
-        if (!congelado and canfreeze) audio_play_sound(zombifrost_snd,1,false)
-	
-		if (timecongelado<60*_froze_zom) timecongelado=60*_froze_zom;
+        with(id){
+            if (!congelado and canfreeze) audio_play_sound(zombifrost_snd,1,false);
+                
+            if (timecongelado<_froze_zom) timecongelado=_froze_zom;
+                
+            if (frozenstop<_stun_zom) frozenstop=_stun_zom;
+        }
+    }
+    
+    if (type == 1){
+        var _burn_zom = pea_burn * 60;
+        
+        with(id){
+                
+            if (firetime<_burn_zom) firetime=_burn_zom;
+        }
     }
 }
 
