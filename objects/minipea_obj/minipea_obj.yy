@@ -3,8 +3,6 @@
   "%Name":"minipea_obj",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":{"name":"globalexplosions_obj","path":"objects/globalexplosions_obj/globalexplosions_obj.yy",},"eventNum":0,"eventType":4,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":{"name":"plantorcha_obj","path":"objects/plantorcha_obj/plantorcha_obj.yy",},"eventNum":0,"eventType":4,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"minipea_obj",
@@ -14,8 +12,8 @@
     "path":"folders/Objects/Proyectiles/Proyectiles plantas.yy",
   },
   "parentObjectId":{
-    "name":"parentpea_obj",
-    "path":"objects/parentpea_obj/parentpea_obj.yy",
+    "name":"pea_template_obj",
+    "path":"objects/pea_template_obj/pea_template_obj.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

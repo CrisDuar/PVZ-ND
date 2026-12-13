@@ -45,3 +45,4 @@ if control_obj.multijugador or room==izombie_rm{
     alarm[1]=60*35
 }
 
+blocks_pierce = true;

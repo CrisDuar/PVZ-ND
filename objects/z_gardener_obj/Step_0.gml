@@ -15,15 +15,15 @@ if (time<=0){
         
     }else{
         
-        if (collision_rectangle(x-10, y-15, x-100, y+5,typeplant_obj, false, false)
-        or collision_rectangle(x-10, y-45, x-100, y+5,pumpkin_obj, false, false)){
+        if (collision_rectangle(x-100, y-15, x-10, y+5,typeplant_obj, false, false)
+        or collision_rectangle(x-100, y-45, x-10, y+5,pumpkin_obj, false, false)){
         
             _proceed = true;
         }else{
             
             // Looks for hypno zombies
             var _zombies = ds_list_create();
-            collision_rectangle_list(x-10, y-15, x-100, y+5, eatfather_obj, false, false, _zombies, false)
+            collision_rectangle_list(x-100, y-15, x-10, y+5, eatfather_obj, false, false, _zombies, false)
             
             for (var i = 0; i < ds_list_size(_zombies); i++){
                 
@@ -56,14 +56,15 @@ if (ataque){
     
     if (image_index >= 2 and shooted=false){
         
-        var _proj = herbicida_obj;
-            
-        if (hipno) _proj = herbicida_hipno_obj;
-        
         var _audio = audio_play_sound(atomizer1_snd, 1, false);
         audio_sound_pitch(_audio, irandom_range(0.8, 1.2))
         
-        instance_create(x-40*image_xscale,y-55,_proj)
+        with(instance_create(x-40*image_xscale,y-55, herbicida_obj)){
+            if (other.hipno){
+                team = 0;
+                direction = 0;
+            }
+        }
         part_particles_create(control_obj.part, x-40*image_xscale, y-55, control_obj.p5, 5);
         shooted=true
     }

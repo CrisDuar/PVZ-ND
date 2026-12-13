@@ -1,9 +1,8 @@
 event_inherited();
-hspd=10
-hspd_max=10
+spd=10
+spd_max=10
 spr = garlicclove_spr
 broke=garlicbroke_spr
-particle=garlicparticle_spr
-_angle=360
+particles = [garlicparticle_spr];
 
-dmg_zom = 5;
+dmg = 5;

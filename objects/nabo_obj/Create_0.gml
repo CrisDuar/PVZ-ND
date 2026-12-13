@@ -2,14 +2,13 @@ event_inherited()
 spr=nabo_spr
 msk=nabo_spr
 
+rule_point_dir = true;
 spd=10
 spd_max=9
-
-hspd=0
-hspd_max=0
+dmg = 15;
 
 broke=nabobroke_spr
-particle=-1
+particles=[]
 
 _xscale=1.2
 _yscale=1.2

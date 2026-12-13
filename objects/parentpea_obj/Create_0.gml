@@ -42,17 +42,6 @@ sunbean = function(_id){
 	with(_id){
         
         zombie_sunbean(sunmode, other.dmg_zom);
-        /*
-		var _sun = sunmode * 10 * _dmg_m;
-		var _am = ceil(_sun / 50);
-		
-		for (var i = 0; i < _am; i++){
-			
-			var _cost = (_sun - 50 < 0) ? _sun % 50 : 50;
-			_sun -= 50;
-			
-			create_sun(x + 10*i, y - 30, sol_flower_obj, _cost, 0.25 + 0.75 * (_cost / 50));
-		}*/
 	}
 }
 

@@ -1,23 +1,22 @@
 event_inherited();
 spd=13
 spd_max=13
+msk = pea_spr;
 
-hspd_max=0
-hspd=0
+pea_basedmg = [30, 25, 50];
 
-type=1//0ice 1normal 2fire
+_xscale = 1.15;
+_yscale = 1.15;
 
-part=part_system_create()
-part_system_depth(part, -y-90);
-p1=part_type_create()
-
-part_type_sprite(p1,firepart_spr,0,0,1);
-part_type_size(p1,0.25,1.25,-0.005,0);
-part_type_orientation(p1,0,360,0,0,0);
-part_type_color2(p1,c_orange,c_red);
-part_type_alpha3(p1,1,1,0);
-part_type_blend(p1,1);
-part_type_direction(p1,85,125,0,1);
-part_type_speed(p1,0.25,1.5,0,0);
-part_type_life(p1,2,8);
+zombie_apply_effect = function(id){
+    
+    with(id){
+        if (vida <= 0){
+            audio_play_sound(gw_points_snd,1,false)
+            control_obj.soles+=choose(15,25,50)
+            instance_create(x,y-40,solmove_obj)
+        }
+    }
+    
+}
 
