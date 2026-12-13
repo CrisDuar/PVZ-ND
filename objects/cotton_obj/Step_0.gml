@@ -4,17 +4,7 @@ event_inherited();
 if up<360 up+=hspd else up=0
 yy = 15*sin(degtorad(up))
 
-switch(image_index){
-    default:
-        hspd=10
-    break
+var _index = floor(image_index);
 
-    case 1:
-        hspd=8
-    break
-
-    case 2:
-        hspd=5
-    break
-}
-
+spd = cotton_spd_list[_index];
+dmg = cotton_dmg_list[_index];
