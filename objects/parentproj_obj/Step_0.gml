@@ -14,7 +14,6 @@ if (rule_dist_limit){
     
     if (point_distance(init_x, init_y, x, y) > dist){
         
-        show_debug_message($"{point_distance(init_x, init_y, x, y)}")
         instance_destroy();
     }
 }

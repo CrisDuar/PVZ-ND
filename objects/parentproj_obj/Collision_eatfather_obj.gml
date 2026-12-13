@@ -70,6 +70,27 @@ if (_ev == -1){
 		}
 		
 		if soltarproteccion=false audio_play_sound(choose(hurtsnd,hurt2snd),1,false);
+            
+        
+        if (vida <= 0){
+            
+            switch (other.dmg_type) {
+            	
+                case 1: // Fire dmg
+                    zombie_explode()
+                    part_particles_create(control_obj.part, random_range(bbox_left, bbox_right), random_range(bbox_bottom, bbox_top), control_obj.p4, 10)
+                    
+                    break;
+                
+                case 2: // Electric
+                    zombie_explode()
+                    audio_sound_pitch(audio_play_sound(electricded_snd,1,false), random_range(0.8,1.2))
+                    instance_create(x,y-60+30*water,destroygrave_obj)
+                    repeat(15){part_particles_create(control_obj.part, x, y-irandom(60), control_obj.p19, 2)} 
+                    
+                    break;
+            }
+        }
 	}
 	if (_is_shield and pierce_obst == false and bounce == false) _num_z = maxhit;
 	

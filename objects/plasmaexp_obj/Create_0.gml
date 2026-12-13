@@ -10,6 +10,7 @@ desapareciendo=false
 scl=0.3
 angle=0
 
-hit = ds_list_create()
+hit = ds_list_create();
 dmg = 50;
+dmg_type = 2;
 maxhit = 100;

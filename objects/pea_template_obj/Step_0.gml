@@ -12,6 +12,7 @@ switch(type){
         
         trail_haspar = false;
         col_haspar = false;
+        dmg_type = 0;
     break
     
     case 1:
@@ -21,6 +22,7 @@ switch(type){
         
         trail_haspar = false;
         col_haspar = false;
+        dmg_type = 0;
     break
     
     case 2:
@@ -30,5 +32,6 @@ switch(type){
         
         trail_haspar = true;
         col_haspar = true;
+        dmg_type = 1;
     break
 }

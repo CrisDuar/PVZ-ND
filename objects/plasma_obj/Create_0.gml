@@ -11,6 +11,7 @@ spd_min = 10;
 acc = 0.25;
 
 dmg = 100;
+dmg_type = 2;
 
 image_alpha=0
 angle=0

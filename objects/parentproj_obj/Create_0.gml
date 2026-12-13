@@ -62,6 +62,13 @@ dmg = 10;
 dmg_multiplier = 1;
 dmg_reduced = 5;
 dmg_nerf = false
+dmg_type = 0;
+
+/* DMG TYPES:
+ * 0: Normal
+ * 1: Fire
+ * 2: Electric
+ */
 
 // Multiple hit projectiles
 hit = -1; //ds_list_create()
